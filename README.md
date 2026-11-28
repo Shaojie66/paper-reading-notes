@@ -3,7 +3,7 @@
 > AI 学习视角的结构化论文精读归档：每两天一篇，由豆包定时任务自动检索、精读并推送。
 > 每期产出：结构化阅读笔记（Markdown）+ 论文结构示意图（HTML）。
 ![更新频率](https://img.shields.io/badge/Update-every%202%20days-orange)
-![论文数量](https://img.shields.io/badge/%E8%AE%BA%E6%96%87-25%E7%AF%87-blue)
+![论文数量](https://img.shields.io/badge/%E8%AE%BA%E6%96%87-26%E7%AF%87-blue)
 ![选题策略](https://img.shields.io/badge/Strategy-survey%20first%2C%20then%20classics-brightgreen)
 ![开源协议](https://img.shields.io/badge/License-MIT-green)
 ## 仓库内容
@@ -34,6 +34,7 @@
 | 第 23 期 | Scalable Diffusion Models with Transformers（Peebles & Xie, ICCV 2023） | 范式·生成模型（Transformer 骨干与缩放） | 中级 | 已完成 |
 | 第 24 期 | Learning to Recharge: UAV Coverage Path Planning through Deep Reinforcement Learning（Theile et al., arXiv 2023） | 前沿·CPP × 深度强化学习（能量约束与充电） | 中级 | 已完成 |
 | 第 25 期 | Large-Scale Multi-Robot Coverage Path Planning via Local Search（Tang & Ma, AAAI 2024） | 前沿·多机器人覆盖路径规划（局部搜索与强基线） | 中级 | 已完成 |
+| 第 26 期 | Conflict-Based Search for Optimal Multi-Agent Path Finding（Sharon et al., AAAI 2012） | 经典·多智能体寻路（冲突驱动的最优搜索） | 中级 | 已完成 |
 > 后续每期生成后会自动追加本表。
 ## 每期交付物
 进入 `notes/<期数>-<论文简称>/` 目录查看：
@@ -67,6 +68,7 @@
 - [x] 范式：生成模型 · Transformer 骨干（DiT, ICCV 2023）
 - [x] 前沿：覆盖路径规划 · 能量约束与充电（Learning to Recharge, arXiv 2023）
 - [x] 前沿：多机器人覆盖 · 局部搜索与强基线（LS-MCPP, AAAI 2024）
+- [x] 经典：多智能体寻路 · 冲突驱动最优搜索（CBS, AAAI 2012）
 ## 选题策略
 - 难度：从基础入门论文开始，随期数递增；
 - 方向：深度学习基础、移动机器人覆盖路径规划、AI 伦理与监管、社交媒体与青少年福祉；
@@ -116,7 +118,8 @@
 │   ├── 22-DiffusionPolicy-2023/
 │   ├── 23-DiT-2023/
 │   ├── 24-CPPRecharge-2023/
-│   └── 25-LSMCPP-2024/
+│   ├── 25-LSMCPP-2024/
+│   └── 26-CBS-2012/
 └── skills/                 # 配套开源 Skill
     └── efficient-paper-reading/
         ├── SKILL.md

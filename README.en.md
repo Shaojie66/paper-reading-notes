@@ -3,7 +3,7 @@
 > A structured archive of paper reading notes from an AI learner's perspective — one paper every two days, automatically searched, read and pushed by a scheduled Doubao task.
 > Each issue ships: a structured reading note (Markdown) + a paper structure diagram (HTML).
 ![Update](https://img.shields.io/badge/Update-every%202%20days-orange)
-![Papers](https://img.shields.io/badge/Papers-25-blue)
+![Papers](https://img.shields.io/badge/Papers-26-blue)
 ![Strategy](https://img.shields.io/badge/Strategy-survey%20first%2C%20then%20classics-brightgreen)
 ![License](https://img.shields.io/badge/License-MIT-green)
 ## Contents
@@ -34,6 +34,7 @@
 | 23 | Scalable Diffusion Models with Transformers (Peebles & Xie, ICCV 2023) | Paradigm · generative modeling (transformer backbone & scaling) | Intermediate | Done |
 | 24 | Learning to Recharge: UAV Coverage Path Planning through Deep Reinforcement Learning (Theile et al., arXiv 2023) | Frontier · CPP × deep RL (energy constraints & recharging) | Intermediate | Done |
 | 25 | Large-Scale Multi-Robot Coverage Path Planning via Local Search (Tang & Ma, AAAI 2024) | Frontier · multi-robot coverage path planning (local search & strong baselines) | Intermediate | Done |
+| 26 | Conflict-Based Search for Optimal Multi-Agent Path Finding (Sharon et al., AAAI 2012) | Classic · multi-agent path finding (conflict-driven optimal search) | Intermediate | Done |
 > New issues are appended automatically.
 ## Per-Issue Deliverables
 Inside `notes/<issue>-<paper-short-name>/`:
@@ -67,6 +68,7 @@ Progression: survey first, then classics, then discovery tools.
 - [x] Paradigm: generative modeling · transformer backbone (DiT, ICCV 2023)
 - [x] Frontier: coverage path planning · energy constraints and recharging (Learning to Recharge, arXiv 2023)
 - [x] Frontier: multi-robot coverage · local search and strong baselines (LS-MCPP, AAAI 2024)
+- [x] Classic: multi-agent path finding · conflict-driven optimal search (CBS, AAAI 2012)
 ## Topic Strategy
 - Difficulty: starts from beginner-friendly papers and increases issue by issue;
 - Directions: deep learning fundamentals, coverage path planning for mobile robots, AI ethics & regulation, social media & youth wellbeing;
@@ -116,7 +118,8 @@ The **efficient-paper-reading** skill that powers this workflow is also open-sou
 │   ├── 22-DiffusionPolicy-2023/
 │   ├── 23-DiT-2023/
 │   ├── 24-CPPRecharge-2023/
-│   └── 25-LSMCPP-2024/
+│   ├── 25-LSMCPP-2024/
+│   └── 26-CBS-2012/
 └── skills/                 # bundled open-source skill
     └── efficient-paper-reading/
         ├── SKILL.md
