@@ -1,0 +1,147 @@
+<title>第26期 CBS 冲突搜索 论文结构示意图</title>
+<div class="wrap">
+  <div class="headblock">
+    <div class="eyebrow">论文阅读笔记 · 第 26 期 · AAAI 2012</div>
+    <div class="h1">Conflict-Based Search for Optimal Multi-Agent Path Finding</div>
+    <div class="sub">Sharon, Stern, Felner &amp; Sturtevant｜把「在 k 个智能体联合状态里搜」换成「在冲突上分支、在单机上寻路」</div>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><div class="kv">1 个数量级</div><div class="kl">8×8 网格上相对 A* / A*+OD 的最多加速</div></div>
+    <div class="kpi"><div class="kv">2 层</div><div class="kl">高层约束树分支 + 低层单智能体 A*</div></div>
+    <div class="kpi"><div class="kv">2×</div><div class="kl">去掉低层 CAT 平局打破后的额外耗时</div></div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head"><span class="num">01</span><span class="ttl">问题：两派各有死穴</span></div>
+    <div class="flow">
+      <div class="step"><b>解耦式</b><span>HCA*：按顺序规划 + 预约表；交通规则式流限制</span></div>
+      <div class="arrow">／</div>
+      <div class="step"><b>耦合式</b><span>全局 A*：状态 = k 个智能体的无冲突摆放</span></div>
+    </div>
+    <div class="two">
+      <div class="box bad"><div class="bt">解耦：快，但没保证</div><div class="bb">前一个智能体的一次「自私」绕路，可能让后面根本无解；最优性、甚至完备性都不保证。</div></div>
+      <div class="box bad"><div class="bt">耦合：最优，但对 k 指数爆炸</div><div class="bb">状态数 C(|V|,k) = O(|V|<sup>k</sup>)；全局分支因子 b = O(b<sub>base</sub><sup>k</sup>)，所有联合动作都要枚举再筛冲突。</div></div>
+    </div>
+    <div class="note">MAPF 推广了滑块拼图（15-puzzle），故一般形式 <b>NP-完全</b>。已有加速：ID（分组求解）、CAT（冲突避免表）、OD（算子分解）、ICTS + 3E（成本向量树）。作者自己的判断：<b>没有普适最强的算法</b>，地图拓扑会翻转结论。</div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head"><span class="num">02</span><span class="ttl">架构：约束树（高层）+ 单机 A*（低层）</span></div>
+    <div class="flow">
+      <div class="step"><b>根节点</b><span>约束集为空；低层给每个智能体各求一条最短路径</span></div>
+      <div class="arrow">→</div>
+      <div class="step"><b>模拟验证</b><span>k 条路径放到一起逐时刻检查，找第一个冲突</span></div>
+      <div class="arrow">→</div>
+      <div class="step"><b>二分分裂</b><span>左加 (a<sub>i</sub>,v,t)，右加 (a<sub>j</sub>,v,t)</span></div>
+      <div class="arrow">→</div>
+      <div class="step"><b>增量重解</b><span>只重规划被加约束的那一个智能体</span></div>
+    </div>
+    <div class="note">CT 每个节点存三样：约束集、k 条路径、总成本（= 该节点的 f 值）。最佳优先出队，同 f 用 CAT 平局打破；<b>路径全无冲突时才是目标节点</b>。约束不必全存——只记最新一条，沿父链回溯即可。</div>
+    <div class="quote">「任何有效解里，v 在 t 时刻最多一个智能体 → 两个约束必有一个成立 → 两支都搜 ⇒ 最优」</div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head"><span class="num">03</span><span class="ttl">三个定义把「一致」和「有效」分开</span></div>
+    <div class="three">
+      <div class="card"><div class="ct">约束 constraint</div><div class="cb">(a<sub>i</sub>, v, t)：禁止 a<sub>i</sub> 在时刻 t 占据顶点 v。子节点继承父节点全部约束，再加一条。</div></div>
+      <div class="card"><div class="ct">一致 consistent</div><div class="cb">每条路径都满足自己的约束。低层保证的只是这个——各走各的最短路。</div></div>
+      <div class="card"><div class="ct">有效 valid</div><div class="cb">k 条路径彼此无冲突。一致解未必有效，CBS 的全部工作就是消掉这个差。</div></div>
+    </div>
+    <div class="note">多于两个智能体同占一格：可拆成 k 路分支（各允许一个、给其余 k−1 个加约束），也可只对最先发现的两个二分。<b>两者最深层都是 k 个节点、k−1 条新约束，复杂度等价</b>。</div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head"><span class="num">04</span><span class="ttl">正确性：三步就到最优</span></div>
+    <div class="chain">
+      <div class="chip">引理 1<br><span>节点成本是「该节点允许的有效解」的下界</span></div>
+      <div class="gap">›</div>
+      <div class="chip">引理 2<br><span>任意时刻 OPEN 里总有一个节点允许任意给定有效解</span></div>
+      <div class="gap">›</div>
+      <div class="chip">定理 1<br><span>目标出队时 c(G) ≤ c(N(p)) ≤ c(p) ⇒ 最优</span></div>
+    </div>
+    <div class="note">引理 1 直观：当前解只是「各自最优」，还没去冲突，任何有效解都不可能让某个智能体更快；引理 2 对展开轮数归纳，靠「两支覆盖父节点的解空间」。</div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head"><span class="num">05</span><span class="ttl">判据：低层状态数远小于 X 就赢</span></div>
+    <div class="two">
+      <div class="box good"><div class="bt">瓶颈地图（CBS 赢）</div><div class="bb">两只老鼠过窄道：CBS 只 3 个 CT 节点、低层 2m+14 个状态；A* 要展开 m²+3 个<b>多智能体</b>状态，m ≥ 5 就输。A* 在枚举「两只同时绕路」的组合，CBS 只试两条单机路径就能判定成本 6 无解。</div></div>
+      <div class="box bad"><div class="bt">开阔地图（A* 赢）</div><div class="bb">两人各有 4 条等长最优路径，16 种组合全在中间四格撞车：A* 展开 8 个节点就出解（成本 9）；CBS 要对 16 个成本 8 的 CT 节点各跑低层（64 个状态）再加 7 个，共 71 个。</div></div>
+    </div>
+    <div class="note">复杂度：A* 需展开全部 f &lt; C* 的节点（记 X）；CBS 高层分支因子 2，最坏 2<sup>|V|·C*</sup> 个 CT 节点，低层每节点最坏 |V|·C* 个状态。注意 CBS 的节点是<b>单智能体状态</b>，单节点常数时间更小——所以节点数更多时墙钟时间仍可能更短。</div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head"><span class="num">06</span><span class="ttl">实验读数：一张适用性地图</span></div>
+    <table>
+      <tr><th>实验</th><th>设置</th><th>结果</th></tr>
+      <tr><td class="op">8×8 栅格</td><td>3→13 个智能体，每档 100 实例，5 min 时限</td><td>相对 A* / A*+OD 最高快 <b>一个数量级</b>；≥8 个智能体快于 ICTS，≥9 个快于 ICTS+3E</td></tr>
+      <tr><td class="op">den520d</td><td>DAO 地图，开阔空间多</td><td>CBS 第三；25 个智能体时 A* 超时未解，CBS 仍出解</td></tr>
+      <tr><td class="op">ost003d</td><td>少量瓶颈、小片开阔</td><td>CBS 居中</td></tr>
+      <tr><td class="op">brc202d</td><td>窄走廊与瓶颈密集</td><td>CBS <b>全面更少</b>展开状态，成功率最高</td></tr>
+      <tr><td class="op">消融</td><td>去掉低层 CAT 平局打破</td><td>慢 <b>2 倍</b>；k 路 vs 二路分支复杂度等价</td></tr>
+    </table>
+    <div class="note">结论不是「更快」，而是<b>「说清什么时候更快」</b>：瓶颈有利、开阔不利；ICTS+3E 始终强于 A*+OD，但没有全局赢家。</div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head"><span class="num">07</span><span class="ttl">局限与它接上的那条线</span></div>
+    <div class="two">
+      <div class="box"><div class="bt">方法与边界</div><div class="bb">目标是 SOC 而非 makespan；最坏仍指数（只是从智能体数挪到冲突数）；集中式、完全信息、静态离散图、无运动学；依赖低层最优；规模停在几十个智能体；只显式处理顶点冲突。</div></div>
+      <div class="box"><div class="bt">后续长出的树</div><div class="bb">ECBS（w 倍次优）、ICBS（按冲突基数优先分裂）、CBSH（CT 可采纳启发式）、MA-CBS（合并 meta-agent）、MAPF-LNS（大邻域 + CBS 子程序）——一路通到今天的仓储机器人调度。</div></div>
+    </div>
+    <div class="chips">
+      <span class="chip2">第 9 期 · CPP 综述</span>
+      <span class="chip2">第 13 期 · CPP × RL</span>
+      <span class="chip2">第 24 期 · 能量约束与充电</span>
+      <span class="chip2">第 25 期 · 多机器人覆盖 + 强基线</span>
+      <span class="chip2 now">第 26 期 · 冲突消解（MAPF 原点）</span>
+      <span class="chip2">第 27 期 · 待更新</span>
+    </div>
+  </div>
+</div>
+
+<style>
+  .wrap{max-width:1000px;margin:0 auto;padding:34px 26px 46px;background:#f6f4ef;color:#16181c;font-family:"PingFang SC","Helvetica Neue",Arial,sans-serif;font-size:15px;line-height:1.7}
+  .headblock{border-left:6px solid #1d4e79;padding:4px 0 4px 18px;margin-bottom:24px}
+  .eyebrow{font-size:12px;letter-spacing:.12em;color:#1d4e79;font-weight:700;margin-bottom:6px}
+  .h1{font-size:25px;font-weight:800;line-height:1.35;margin-bottom:8px}
+  .sub{font-size:14px;color:#5b6068}
+  .kpis{display:flex;gap:14px;margin-bottom:26px}
+  .kpi{flex:1;background:#fff;border:1px solid #e2ded4;border-top:4px solid #c8792c;border-radius:6px;padding:14px 16px}
+  .kv{font-size:23px;font-weight:800;color:#1d4e79;line-height:1.3}
+  .kl{font-size:12.5px;color:#5b6068;margin-top:4px}
+  .sec{background:#fff;border:1px solid #e2ded4;border-radius:8px;padding:18px 20px 16px;margin-bottom:18px}
+  .sec-head{display:flex;align-items:center;gap:10px;margin-bottom:14px;padding-bottom:10px;border-bottom:1px dashed #ddd8cc}
+  .num{font-size:12px;font-weight:800;color:#fff;background:#1d4e79;border-radius:3px;padding:2px 7px;letter-spacing:.06em}
+  .ttl{font-size:17px;font-weight:700}
+  .flow{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap}
+  .step{flex:1;min-width:170px;background:#f3f1ea;border-radius:6px;padding:10px 12px}
+  .step b{display:block;font-size:13.5px;color:#1d4e79;margin-bottom:3px}
+  .step span{font-size:12.5px;color:#4a4f57}
+  .arrow{align-self:center;color:#c8792c;font-weight:800}
+  .note{margin-top:12px;font-size:13.5px;color:#3d434b;background:#fbf9f4;border-left:3px solid #c8792c;padding:9px 12px;border-radius:0 4px 4px 0}
+  .two{display:flex;gap:12px;margin-top:12px;flex-wrap:wrap}
+  .three{display:flex;gap:12px;flex-wrap:wrap}
+  .box{flex:1;min-width:250px;border:1px solid #e5e1d7;border-radius:6px;padding:11px 13px;background:#fcfbf8}
+  .bad{border-left:4px solid #b8442f}
+  .good{border-left:4px solid #1d4e79}
+  .bt{font-weight:700;font-size:13.5px;margin-bottom:4px}
+  .bb{font-size:12.8px;color:#4a4f57}
+  .card{flex:1;min-width:200px;background:#f3f1ea;border-radius:6px;padding:12px 14px}
+  .ct{font-weight:700;font-size:13.5px;color:#1d4e79;margin-bottom:4px}
+  .cb{font-size:12.8px;color:#4a4f57}
+  .quote{margin-top:12px;text-align:center;font-size:14px;color:#1d4e79;font-weight:600;letter-spacing:.02em}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th{text-align:left;background:#1d4e79;color:#fff;font-weight:600;padding:8px 10px}
+  td{padding:8px 10px;border-bottom:1px solid #eae6dc;vertical-align:top;color:#3d434b}
+  .op{font-weight:700;color:#c8792c;font-family:"SF Mono",Menlo,monospace}
+  .chain{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .chip{flex:1;min-width:180px;background:#f3f1ea;border-radius:6px;padding:9px 11px;font-size:13px;font-weight:700;color:#1d4e79;text-align:center}
+  .chip span{display:block;font-weight:400;font-size:11.8px;color:#5b6068;margin-top:3px}
+  .gap{color:#c8792c;font-weight:800}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px dashed #ddd8cc}
+  .chip2{font-size:12px;background:#f3f1ea;border:1px solid #e2ded4;border-radius:14px;padding:4px 11px;color:#5b6068}
+  .chip2.now{background:#1d4e79;border-color:#1d4e79;color:#fff;font-weight:700}
+</style>
