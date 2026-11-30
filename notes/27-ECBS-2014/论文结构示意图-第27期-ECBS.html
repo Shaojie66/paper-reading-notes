@@ -1,0 +1,214 @@
+<title>第27期 ECBS 有界次优冲突搜索 论文结构示意图</title>
+<div style="max-width:1000px;margin:0 auto;padding:28px 22px 40px;background:#f7f8fa;color:#1a1f2b;font-family:-apple-system,'PingFang SC','Segoe UI',sans-serif;line-height:1.65;box-sizing:border-box;">
+
+  <div class="headblock" style="padding:22px 24px;background:linear-gradient(120deg,#12263f 0%,#1f4068 55%,#2e6f95 100%);border-radius:14px;color:#f4f8fb;">
+    <div style="font-size:12px;letter-spacing:2px;opacity:.78;">第 27 期 · SoCS 2014 · MAPF 系列第 2 篇</div>
+    <div style="font-size:26px;font-weight:700;margin:8px 0 6px;">ECBS：把“最优”标价出售</div>
+    <div style="font-size:13px;opacity:.9;">Suboptimal Variants of the Conflict-Based Search Algorithm for the Multi-Agent Pathfinding Problem · Barer, Sharon, Stern, Felner</div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0 6px;">
+    <div style="background:#fff;border:1px solid #e2e7ee;border-radius:12px;padding:16px 18px;">
+      <div style="font-size:11px;color:#7a8699;letter-spacing:1px;">质量代价上限</div>
+      <div style="font-size:30px;font-weight:700;color:#1f6f4a;margin:2px 0;">1%</div>
+      <div style="font-size:12px;color:#55617a;">DAO 地图、200 智能体，ECBS 解不比最优差 1% 以上</div>
+    </div>
+    <div style="background:#fff;border:1px solid #e2e7ee;border-radius:12px;padding:16px 18px;">
+      <div style="font-size:11px;color:#7a8699;letter-spacing:1px;">可解规模（5 分钟）</div>
+      <div style="font-size:30px;font-weight:700;color:#1f4068;margin:2px 0;">50 → 200</div>
+      <div style="font-size:12px;color:#55617a;">CBS 只能到 50，ECBS 过半数解到 200，GCBS 全解 250</div>
+    </div>
+    <div style="background:#fff;border:1px solid #e2e7ee;border-radius:12px;padding:16px 18px;">
+      <div style="font-size:11px;color:#7a8699;letter-spacing:1px;">同一条旋钮上的三档</div>
+      <div style="font-size:30px;font-weight:700;color:#8a4b12;margin:2px 0;">3 档</div>
+      <div style="font-size:12px;color:#55617a;">GCBS（无界）/ BCBS（w<sub>H</sub>·w<sub>L</sub>）/ ECBS（共享 w）</div>
+    </div>
+  </div>
+
+  <div style="background:#fff;border:1px solid #e2e7ee;border-radius:12px;padding:20px 22px;margin-top:14px;">
+    <div style="font-size:15px;font-weight:700;color:#1f4068;margin-bottom:4px;">01 ｜ 为什么 CBS 必须被改</div>
+    <div style="font-size:13px;color:#55617a;margin-bottom:14px;">最优性不是免费的：CBS 的两层都在做“最佳优先”，节点成本低于 C* 的一个都不能放过。</div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;">
+      <div style="border:1px solid #e8d5d5;background:#fdf7f7;border-radius:10px;padding:14px;">
+        <div style="font-weight:700;color:#a13b3b;font-size:14px;">最优（CBS）</div>
+        <div style="font-size:12px;color:#5b6478;margin-top:6px;">保证 C*，但冲突数指数；DAO 上只能解 50 个智能体。</div>
+      </div>
+      <div style="border:1px solid #e6dcc4;background:#fdfaf2;border-radius:10px;padding:14px;">
+        <div style="font-weight:700;color:#8a6512;font-size:14px;">无界次优（GCBS / PPS）</div>
+        <div style="font-size:12px;color:#5b6478;margin-top:6px;">跑得极快，质量无任何保证；PPS 成本可达 5 倍。</div>
+      </div>
+      <div style="border:1px solid #cfe0d8;background:#f4faf7;border-radius:10px;padding:14px;">
+        <div style="font-weight:700;color:#1f6f4a;font-size:14px;">有界次优（ECBS）</div>
+        <div style="font-size:12px;color:#5b6478;margin-top:6px;">解 ≤ w·C*，w 由用户定；规模回到 200+。</div>
+      </div>
+    </div>
+    <div style="margin-top:12px;font-size:12px;color:#7a8699;background:#f3f6fa;border-left:3px solid #9fb6d1;padding:8px 12px;border-radius:0 6px 6px 0;">难点：CBS 高层不用启发式，所以“把 h 膨胀 w 倍”的加权 A* 套路在它身上失效——得有别的办法装进一个界。</div>
+  </div>
+
+  <div style="background:#fff;border:1px solid #e2e7ee;border-radius:12px;padding:20px 22px;margin-top:14px;">
+    <div style="font-size:15px;font-weight:700;color:#1f4068;margin-bottom:4px;">02 ｜ 只是拨了两个开关</div>
+    <div style="font-size:13px;color:#55617a;margin-bottom:12px;">高层的排序键、低层的排序键——放松哪一个、放松多少，就得到哪一个变体。</div>
+    <table style="width:100%;border-collapse:collapse;font-size:12.5px;">
+      <thead>
+        <tr style="background:#eef3f8;color:#1f4068;">
+          <th style="text-align:left;padding:9px 10px;border-bottom:1px solid #dbe4ee;">变体</th>
+          <th style="text-align:left;padding:9px 10px;border-bottom:1px solid #dbe4ee;">高层按什么挑 CT 节点</th>
+          <th style="text-align:left;padding:9px 10px;border-bottom:1px solid #dbe4ee;">低层按什么找单机路径</th>
+          <th style="text-align:left;padding:9px 10px;border-bottom:1px solid #dbe4ee;">保证</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="padding:9px 10px;border-bottom:1px solid #eef1f5;font-weight:600;">CBS</td>
+          <td style="padding:9px 10px;border-bottom:1px solid #eef1f5;">成本 g</td>
+          <td style="padding:9px 10px;border-bottom:1px solid #eef1f5;">A*（最短一致路径）</td>
+          <td style="padding:9px 10px;border-bottom:1px solid #eef1f5;color:#a13b3b;">C*（最优）</td>
+        </tr>
+        <tr style="background:#fbfcfe;">
+          <td style="padding:9px 10px;border-bottom:1px solid #eef1f5;font-weight:600;">GCBS-H / -L / -LH</td>
+          <td style="padding:9px 10px;border-bottom:1px solid #eef1f5;">冲突启发式 h<sub>c</sub></td>
+          <td style="padding:9px 10px;border-bottom:1px solid #eef1f5;">优先“不撞已分配路径”的状态</td>
+          <td style="padding:9px 10px;border-bottom:1px solid #eef1f5;color:#8a6512;">无界</td>
+        </tr>
+        <tr>
+          <td style="padding:9px 10px;border-bottom:1px solid #eef1f5;font-weight:600;">BCBS(w<sub>H</sub>, w<sub>L</sub>)</td>
+          <td style="padding:9px 10px;border-bottom:1px solid #eef1f5;">focal(g, h<sub>c</sub>)，阈值 w<sub>H</sub></td>
+          <td style="padding:9px 10px;border-bottom:1px solid #eef1f5;">focal(f, h<sub>c</sub>)，阈值 w<sub>L</sub></td>
+          <td style="padding:9px 10px;border-bottom:1px solid #eef1f5;color:#1f6f4a;">w<sub>H</sub>·w<sub>L</sub>·C*</td>
+        </tr>
+        <tr style="background:#f4faf7;">
+          <td style="padding:9px 10px;border-bottom:1px solid #eef1f5;font-weight:700;color:#1f6f4a;">ECBS(w)</td>
+          <td style="padding:9px 10px;border-bottom:1px solid #eef1f5;">focal(g, h<sub>c</sub>)，阈值 LB·w</td>
+          <td style="padding:9px 10px;border-bottom:1px solid #eef1f5;">focal(f, h<sub>c</sub>)，阈值 w</td>
+          <td style="padding:9px 10px;border-bottom:1px solid #eef1f5;color:#1f6f4a;font-weight:700;">w·C*</td>
+        </tr>
+      </tbody>
+    </table>
+    <div style="margin-top:10px;font-size:12px;color:#7a8699;">h<sub>c</sub> 的五个候选里最终选“有冲突的智能体对数”（h<sub>3</sub>）：够简单、跨实例稳；顶点覆盖（h<sub>4</sub>）质量更好但太贵，交替启发式（h<sub>5</sub>）最快但难实现。</div>
+  </div>
+
+  <div style="background:#fff;border:1px solid #e2e7ee;border-radius:12px;padding:20px 22px;margin-top:14px;">
+    <div style="font-size:15px;font-weight:700;color:#1f4068;margin-bottom:4px;">03 ｜ 焦点搜索：先卡成本，再挑“冲突最少”</div>
+    <div style="font-size:13px;color:#55617a;margin-bottom:14px;">界不是硬约束，而是一道准入门槛：成本过得去，才有资格按第二个键排队。</div>
+    <div style="display:grid;grid-template-columns:1fr 26px 1fr 26px 1fr 26px 1fr;align-items:stretch;gap:4px;">
+      <div style="background:#f3f6fa;border:1px solid #dbe4ee;border-radius:10px;padding:12px;">
+        <div style="font-size:11px;color:#7a8699;">① OPEN</div>
+        <div style="font-size:13px;font-weight:600;margin-top:4px;">按 f<sub>1</sub> 排序</div>
+        <div style="font-size:11.5px;color:#5b6478;margin-top:4px;">节点成本 / A* 的 f</div>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:center;color:#9fb6d1;font-size:18px;">→</div>
+      <div style="background:#eef3f8;border:1px solid #cfdcea;border-radius:10px;padding:12px;">
+        <div style="font-size:11px;color:#7a8699;">② FOCAL</div>
+        <div style="font-size:13px;font-weight:600;margin-top:4px;">f<sub>1</sub> ≤ w·f<sub>1min</sub></div>
+        <div style="font-size:11.5px;color:#5b6478;margin-top:4px;">成本不离谱的候选集</div>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:center;color:#9fb6d1;font-size:18px;">→</div>
+      <div style="background:#f4faf7;border:1px solid #cfe0d8;border-radius:10px;padding:12px;">
+        <div style="font-size:11px;color:#7a8699;">③ 第二排序键</div>
+        <div style="font-size:13px;font-weight:600;margin-top:4px;">按 h<sub>c</sub> 挑</div>
+        <div style="font-size:11.5px;color:#5b6478;margin-top:4px;">谁的冲突对最少</div>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:center;color:#9fb6d1;font-size:18px;">→</div>
+      <div style="background:#fff8ee;border:1px solid #eadcc2;border-radius:10px;padding:12px;">
+        <div style="font-size:11px;color:#7a8699;">④ 扩展</div>
+        <div style="font-size:13px;font-weight:600;margin-top:4px;">冲突则分裂 CT</div>
+        <div style="font-size:11.5px;color:#5b6478;margin-top:4px;">每支加一条约束</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1.15fr 1fr;gap:12px;margin-top:14px;">
+    <div style="background:#fff;border:1px solid #e2e7ee;border-radius:12px;padding:20px 22px;">
+      <div style="font-size:15px;font-weight:700;color:#1f4068;margin-bottom:8px;">04 ｜ ECBS 的巧处：阈值自己会动</div>
+      <div style="background:#f3f6fa;border-radius:8px;padding:10px 12px;font-size:13px;font-family:'SF Mono',Menlo,monospace;color:#243b53;">
+        LB(n) = Σ<sub>i</sub> f<sub>min</sub>(i)　→　LB = min<sub>n∈OPEN</sub> LB(n)<br />
+        FOCAL = { n ∈ OPEN | n.cost ≤ LB · w }
+      </div>
+      <div style="font-size:12.5px;color:#5b6478;margin-top:10px;">f<sub>min</sub>(i) 是低层为 a<sub>i</sub> 搜索时 OPEN 的最小 f，是最优一致路径的成本下界。于是 LB ≤ C*，凡进 FOCAL 的节点都天然满足“≤ w·C*”。</div>
+      <div style="font-size:12.5px;color:#1f6f4a;margin-top:8px;font-weight:600;">效果：低层若恰好找到便宜路径，高层就能放开手去追“冲突少”的节点；BCBS 里“w 怎么劈成两半”的难题直接消失。</div>
+    </div>
+    <div style="background:#fff;border:1px solid #e2e7ee;border-radius:12px;padding:20px 22px;">
+      <div style="font-size:15px;font-weight:700;color:#1f4068;margin-bottom:8px;">05 ｜ 一个反直觉的负结果</div>
+      <div style="font-size:12.5px;color:#5b6478;">低层如果图省事换成 WA* 或贪心 BFS，<b>反而更慢</b>。</div>
+      <div style="margin-top:10px;padding:10px 12px;background:#fdf7f7;border-left:3px solid #d99a9a;border-radius:0 6px 6px 0;font-size:12.5px;color:#6b4242;">短但爱撞的路径，会把冲突推给后面所有智能体，高层 CT 节点数暴涨。</div>
+      <div style="font-size:12.5px;color:#5b6478;margin-top:10px;">有效做法：低层仍跑 A*，但优先扩展“与已分配路径不冲突”的状态——宁可绕远，也要提前避让。</div>
+      <div style="font-size:12px;color:#7a8699;margin-top:8px;">对应到覆盖规划：单机贪心选下一格，会把机器人带进死角，账记在后面所有机器人头上。</div>
+    </div>
+  </div>
+
+  <div style="background:#fff;border:1px solid #e2e7ee;border-radius:12px;padding:20px 22px;margin-top:14px;">
+    <div style="font-size:15px;font-weight:700;color:#1f4068;margin-bottom:4px;">06 ｜ 三个实验域，三种最优配置</div>
+    <div style="font-size:13px;color:#55617a;margin-bottom:12px;">4-邻接栅格、20% 障碍、每组 5 分钟时限，纵轴是“解出的实例百分比”。</div>
+    <table style="width:100%;border-collapse:collapse;font-size:12.5px;">
+      <thead>
+        <tr style="background:#eef3f8;color:#1f4068;">
+          <th style="text-align:left;padding:8px 10px;">域</th>
+          <th style="text-align:left;padding:8px 10px;">w</th>
+          <th style="text-align:left;padding:8px 10px;">现象</th>
+          <th style="text-align:left;padding:8px 10px;">怎么解释</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="padding:8px 10px;border-top:1px solid #eef1f5;">5×5（极密）</td>
+          <td style="padding:8px 10px;border-top:1px solid #eef1f5;">1.5</td>
+          <td style="padding:8px 10px;border-top:1px solid #eef1f5;">GCBS-LH 最好；成本明显变长</td>
+          <td style="padding:8px 10px;border-top:1px solid #eef1f5;">冲突太密，低层躲不开，得靠高层全局绕</td>
+        </tr>
+        <tr style="background:#fbfcfe;">
+          <td style="padding:8px 10px;border-top:1px solid #eef1f5;">32×32</td>
+          <td style="padding:8px 10px;border-top:1px solid #eef1f5;">1.1</td>
+          <td style="padding:8px 10px;border-top:1px solid #eef1f5;">w 放高层（BCBS(1,w)）更好</td>
+          <td style="padding:8px 10px;border-top:1px solid #eef1f5;">路径较长、冲突中等</td>
+        </tr>
+        <tr>
+          <td style="padding:8px 10px;border-top:1px solid #eef1f5;">DAO BRC202D</td>
+          <td style="padding:8px 10px;border-top:1px solid #eef1f5;">1.01</td>
+          <td style="padding:8px 10px;border-top:1px solid #eef1f5;">w 放低层（BCBS(w,1)）更好</td>
+          <td style="padding:8px 10px;border-top:1px solid #eef1f5;">走廊多但冲突稀，单机提前绕路最划算</td>
+        </tr>
+      </tbody>
+    </table>
+    <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px;">
+      <div style="background:#f4faf7;border:1px solid #cfe0d8;border-radius:8px;padding:12px;font-size:12.5px;color:#2b5c45;">
+        <b>ECBS 全面领先</b>：三个域上都优于三个 BCBS 变体，也优于 EPERM*、M*、RM*、ODRM*、EPEA*、ODA*、WCBS；w≥1.5 后才被追平。
+      </div>
+      <div style="background:#f7f9fc;border:1px solid #dbe4ee;border-radius:8px;padding:12px;font-size:12.5px;color:#41506b;">
+        <b>没有全局赢家</b>：PPS 最快但成本达 5 倍；GCBS-HL 与 MGS1 成本相当，5×5 赢、32×32 输——与 26 期结论一致。
+      </div>
+    </div>
+  </div>
+
+  <div style="background:#fff;border:1px solid #e2e7ee;border-radius:12px;padding:20px 22px;margin-top:14px;">
+    <div style="font-size:15px;font-weight:700;color:#1f4068;margin-bottom:12px;">07 ｜ 边界在哪</div>
+    <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;">
+      <div style="border:1px solid #eadcc2;background:#fdfaf2;border-radius:10px;padding:14px;">
+        <div style="font-weight:700;color:#8a6512;font-size:13.5px;">目标仍是 SOC</div>
+        <div style="font-size:12px;color:#5b6478;margin-top:5px;">覆盖任务关心 makespan 与覆盖完整性，SOC 的界不能直接搬。</div>
+      </div>
+      <div style="border:1px solid #eadcc2;background:#fdfaf2;border-radius:10px;padding:14px;">
+        <div style="font-weight:700;color:#8a6512;font-size:13.5px;">有界 ≠ anytime</div>
+        <div style="font-size:12px;color:#5b6478;margin-top:5px;">w 开跑前定死，时间再多也不会自动变好。</div>
+      </div>
+      <div style="border:1px solid #eadcc2;background:#fdfaf2;border-radius:10px;padding:14px;">
+        <div style="font-weight:700;color:#8a6512;font-size:13.5px;">w 得按域手调</div>
+        <div style="font-size:12px;color:#5b6478;margin-top:5px;">三组实验分别 1.5 / 1.1 / 1.01，论文没给自动选法。</div>
+      </div>
+      <div style="border:1px solid #eadcc2;background:#fdfaf2;border-radius:10px;padding:14px;">
+        <div style="font-weight:700;color:#8a6512;font-size:13.5px;">假设未动</div>
+        <div style="font-size:12px;color:#5b6478;margin-top:5px;">集中式、静态离散图、无运动学；只建模顶点冲突，未处理边对穿。</div>
+      </div>
+    </div>
+    <div style="margin-top:14px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:12px;color:#7a8699;">
+      <span>阅读链：</span>
+      <span style="background:#eef3f8;border:1px solid #cfdcea;color:#1f4068;padding:4px 10px;border-radius:20px;">第 25 期 LS-MCPP</span>
+      <span style="color:#b6c3d3;">→</span>
+      <span style="background:#eef3f8;border:1px solid #cfdcea;color:#1f4068;padding:4px 10px;border-radius:20px;">第 26 期 CBS</span>
+      <span style="color:#b6c3d3;">→</span>
+      <span style="background:#1f6f4a;color:#fff;padding:4px 10px;border-radius:20px;">第 27 期 ECBS</span>
+      <span style="color:#b6c3d3;">→</span>
+      <span style="background:#f3f6fa;border:1px dashed #b6c3d3;color:#7a8699;padding:4px 10px;border-radius:20px;">下一期：EECBS / MAPF-LNS？</span>
+    </div>
+  </div>
+
+</div>
