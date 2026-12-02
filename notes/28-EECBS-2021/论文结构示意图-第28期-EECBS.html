@@ -1,0 +1,171 @@
+<title>第28期 EECBS 有界次优多智能体寻路 论文结构示意图</title>
+<style>
+  .wrap{max-width:1080px;margin:0 auto;padding:32px 24px 56px;background:#f6f7f9;font-family:-apple-system,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;color:#1c2024;line-height:1.65}
+  .headblock{padding:28px 28px 24px;background:linear-gradient(135deg,#101828 0%,#1d3a5f 58%,#24506f 100%);border-radius:18px;color:#fff}
+  .eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#8fb6d8;margin-bottom:10px}
+  .headblock h1{margin:0 0 10px;font-size:28px;line-height:1.35;font-weight:700}
+  .headblock p{margin:0;font-size:14px;color:#c3d6e6}
+  .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+  .kpi{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:12px 14px}
+  .kpi b{display:block;font-size:22px;color:#7fd1ae;letter-spacing:-.02em}
+  .kpi span{font-size:12px;color:#c3d6e6}
+  .sec{margin-top:26px;background:#fff;border:1px solid #e3e7ec;border-radius:16px;padding:22px 24px}
+  .sec h2{margin:0 0 4px;font-size:17px;display:flex;align-items:center;gap:10px}
+  .sec h2 i{font-style:normal;font-size:11px;font-weight:700;color:#5b6b7c;background:#eef2f6;border-radius:6px;padding:2px 7px;letter-spacing:.06em}
+  .sub{margin:0 0 16px;font-size:13px;color:#66707c}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .card{border:1px solid #e6eaef;border-radius:12px;padding:14px 16px;background:#fbfcfd}
+  .card h3{margin:0 0 6px;font-size:14px;color:#1c2024}
+  .card p{margin:0;font-size:13px;color:#54606d}
+  .card.bad{background:#fff6f5;border-color:#f3d4cf}
+  .card.good{background:#f4faf7;border-color:#cfecdd}
+  .tagline{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;margin-bottom:8px}
+  .tag-bad{background:#fbe3de;color:#a33a26}
+  .tag-good{background:#d9f0e4;color:#1d6b45}
+  .tag-mid{background:#e6edf5;color:#33506e}
+  .flow{display:flex;align-items:stretch;gap:8px;margin-top:6px;flex-wrap:wrap}
+  .step{flex:1 1 0;min-width:150px;border:1px solid #dfe5ec;border-radius:12px;padding:12px 13px;background:#fff}
+  .step em{font-style:normal;display:block;font-size:11px;color:#8b96a3;letter-spacing:.08em;margin-bottom:4px}
+  .step strong{display:block;font-size:13px;margin-bottom:4px}
+  .step span{font-size:12px;color:#5b6672}
+  .arrow{align-self:center;color:#98a3b0;font-size:18px}
+  .formula{margin:12px 0 0;padding:14px 16px;background:#101828;border-radius:12px;color:#d8e6f2;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13.5px;overflow-x:auto}
+  .formula b{color:#7fd1ae;font-weight:600}
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+  .split div{border-left:3px solid #33506e;padding:8px 12px;background:#f4f7fa;border-radius:0 8px 8px 0;font-size:12.5px;color:#41505f}
+  table{width:100%;border-collapse:collapse;margin-top:6px;font-size:12.5px}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid #edf0f4;vertical-align:top}
+  th{background:#f4f7fa;color:#3b4a5a;font-weight:600;font-size:12px}
+  td b{color:#a33a26}
+  .ladder{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+  .chip{font-size:12px;padding:6px 11px;border-radius:999px;background:#eef2f6;color:#4c5a68;border:1px solid #e0e6ed}
+  .chip.on{background:#101828;color:#fff;border-color:#101828}
+  .chip.next{background:#fff;border-style:dashed;color:#7b8794}
+  .foot{margin-top:22px;font-size:12px;color:#7b8794;text-align:center}
+</style>
+<div class='wrap'>
+  <div class='headblock'>
+    <div class='eyebrow'>Paper Reading · 28 · AAAI 2021</div>
+    <h1>EECBS：给搜索装一个会自学的估计</h1>
+    <p>Li · Ruml · Koenig，AAAI 2021。不动“界”的合法性，只换“先扩谁”：用不可采纳估计 f̂ 圈 FOCAL，用一个自学的斜率算 ĥ。</p>
+    <div class='kpis'>
+      <div class='kpi'><b>≤ 2%</b><span>1 分钟内、1000 智能体上可证明的次优幅度</span></div>
+      <div class='kpi'><b>200 → 1000</b><span>同期最优算法上限 vs 本文可处理规模</span></div>
+      <div class='kpi'><b>444 : 0</b><span>只有 EECBS+ 解出 / 只有 ECBS 解出的实例数</span></div>
+    </div>
+  </div>
+
+  <div class='sec'>
+    <h2><i>01</i>ECBS 的两个病灶</h2>
+    <p class='sub'>第 27 期的界是合法的，节点也都在界内——但搜索在原地打转。作者用一张 5,000 次迭代的轨迹图把它拆成两条。</p>
+    <div class='grid2'>
+      <div class='card bad'>
+        <span class='tagline tag-bad'>病灶一</span>
+        <h3>只看 cost(N)，不看 N 下面还要花多少</h3>
+        <p>FOCAL 准入用 cost(N) ≤ w·lb，选点用冲突数 h_c。于是沿一条分支一路下扩（1→487），cost 涨、h_c 降，直到两个孩子都进不了 FOCAL；退回扩一个略便宜的邻居到 506，又卡住，反复推倒重来。</p>
+      </div>
+      <div class='card bad'>
+        <span class='tagline tag-bad'>病灶二</span>
+        <h3>下界几乎不动</h3>
+        <p>扩节点会加约束：孩子的 lb 倾向更大、h_c 倾向更小，所以 best_lb 往往 h_c 很大，只在 FOCAL 快空时才被扩。而同成本的 CT 节点太多，FOCAL 几乎不会空 → lb 长期停住。</p>
+      </div>
+    </div>
+    <div class='split'>
+      <div>两个病灶的共同点：<strong>两个排序键负相关</strong>。Thayer、Ruml &amp; Kreis (2009) 早已记录——focal search 会反复丢弃刚生成的孩子。</div>
+      <div>后果很硬：若最优成本一开始就落在 w·lb 之外，ECBS 会<strong>长时间找不到任何解</strong>，w 只能靠手调去兜。</div>
+    </div>
+  </div>
+
+  <div class='sec'>
+    <h2><i>02</i>换药：三张表，三个优先级</h2>
+    <p class='sub'>高层从“OPEN + FOCAL”变成 CLEANUP / OPEN / FOCAL 三张表，SELECTNODE 三步短路。</p>
+    <div class='grid3'>
+      <div class='card'><span class='tagline tag-mid'>CLEANUP</span><h3>按 lb 排序</h3><p>可采纳下界 lb(N)=Σ f_min(i)。专门用来提下界，是给病灶二装的保险丝。</p></div>
+      <div class='card'><span class='tagline tag-mid'>OPEN</span><h3>按 f̂ 排序</h3><p>f̂(N)=cost(N)+ĥ(N)，可能不可采纳。回答“哪条分支更可能通向解”。</p></div>
+      <div class='card'><span class='tagline tag-mid'>FOCAL</span><h3>f̂ ≤ w·f̂(best) 的子集，按 h_c 排</h3><p>圈定用的是 f̂ 而不是 cost：一个便宜但冲突一堆的节点，f̂ 会很高，不会被误当成“快到解了”。</p></div>
+    </div>
+    <div class='flow'>
+      <div class='step'><em>STEP 1</em><strong>从 FOCAL 取 h_c 最小</strong><span>若 cost(best_hc) ≤ w·lb(best_lb)</span></div>
+      <div class='arrow'>→</div>
+      <div class='step'><em>STEP 2</em><strong>从 OPEN 取 f̂ 最小</strong><span>否则，若 cost(best_f̂) ≤ w·lb(best_lb)</span></div>
+      <div class='arrow'>→</div>
+      <div class='step'><em>STEP 3</em><strong>从 CLEANUP 取 lb 最小</strong><span>都不满足时才走这步，主动抬高下界</span></div>
+    </div>
+  </div>
+
+  <div class='sec'>
+    <h2><i>03</i>最干净的一处设计：准入管界，排序管快</h2>
+    <p class='sub'>界的合法性完全由准入检查承担，不由排序承担——所以排序键可以任意激进。</p>
+    <div class='formula'>任何被选中的节点 N 都必须满足 <b>cost(N) ≤ w · lb(best_lb)</b>；<br>而 lb(best_lb) ≤ C*（可采纳），故解成本 ≤ w · C*。</div>
+    <div class='split'>
+      <div><strong>ECBS 的做法</strong>：界的证明直接依赖 FOCAL 的准入条件，所以排序键必须可采纳，只能是“冲突数”这种弱信号。</div>
+      <div><strong>EECBS 的做法</strong>：把准入抽成单独一行不等式，排序键换成不可采纳的 f̂。加多激进的启发式都行，只要守住这行。</div>
+    </div>
+  </div>
+
+  <div class='sec'>
+    <h2><i>04</i>ĥ 怎么来：一行公式的在线学习</h2>
+    <p class='sub'>不训练模型，只对扩展时观测到的“一步误差”做滑动平均，学出一个斜率。</p>
+    <div class='flow'>
+      <div class='step'><em>观测</em><strong>冲突数实际掉了多少</strong><span>ε_d = h_c(最优孩子) − (h_c − 1)</span></div>
+      <div class='arrow'>→</div>
+      <div class='step'><em>观测</em><strong>成本实际涨了多少</strong><span>ε_h = cost(最优孩子) − cost</span></div>
+      <div class='arrow'>→</div>
+      <div class='step'><em>累计</em><strong>两个 running average</strong><span>ε̄_d、ε̄_h 覆盖全部已扩节点</span></div>
+      <div class='arrow'>→</div>
+      <div class='step'><em>使用</em><strong>估出 cost-to-go</strong><span>ĥ = h_c · ε̄_h / (1 − ε̄_d)</span></div>
+    </div>
+    <div class='split'>
+      <div>ĥ 与冲突数<strong>成正比</strong>，斜率 ε̄_h/(1−ε̄_d) 就是“每多一个冲突，预期多花多少成本”——每个实例自学一个标量。</div>
+      <div>代价：若误差分布不均匀（走廊 vs 开阔地、顶点冲突 vs 对穿冲突），一个标量会抹平它。代价只是排序变差，<strong>不影响界的正确性</strong>。</div>
+    </div>
+  </div>
+
+  <div class='sec'>
+    <h2><i>05</i>四项 CBS 改进，逐条改造成“次优版”</h2>
+    <p class='sub'>EECBS 的路径是有界次优的（不再是最短路），所以 CBS 的改进不能照抄，每条都有个“何时该用”的判据。</p>
+    <table>
+      <tr><th style='width:20%'>技术</th><th style='width:42%'>改造点</th><th>判据 / 收益</th></tr>
+      <tr><td>放宽的 bypass</td><td>四条同时满足才接受：不从 CLEANUP 选、每条新路径 ≤ w·f_min、成本 ≤ w·lb、冲突数下降</td><td>bypass 不加约束、不提下界，对“专门来提下界”的节点纯属浪费时间；收益随 w 增大</td></tr>
+      <tr><td>重定义 cardinal</td><td>CBS 的“孩子成本变大”改成“孩子的 Σf_opt 变大”；只在 CLEANUP 节点或某条路径已达下界时才算 MDD</td><td>算 MDD 有开销，不值得对所有冲突算；其余归 unclassified 排最后</td></tr>
+      <tr><td>对称性推理</td><td>几乎不改；矩形对称只在两条路径<strong>可证最短</strong>时才用，走廊/目标对称对所有冲突可用</td><td>路径次优时，一方干等一步就能破掉矩形对称，硬用会错</td></tr>
+      <tr><td>自适应 WDG</td><td>边权改成“两智能体无冲突最小和成本 − (f_opt(i)+f_opt(j))”；只在 CLEANUP 节点与根节点上算</td><td>WDG 耗时占比从 87.9%/65.3% 压到 77.6%/24.1%，下界提升几乎不变</td></tr>
+    </table>
+  </div>
+
+  <div class='sec'>
+    <h2><i>06</i>实验：赢在哪，赢多少</h2>
+    <p class='sub'>6 张基准地图 × 8 种智能体数 × 25 实例 × 10 个 w；C++，Xeon 8260 / 16 GB，每实例 1 分钟。调参用 random-32-32-20（45–150 智能体，w 1.02–1.20）。</p>
+    <table>
+      <tr><th style='width:34%'>指标</th><th>CBS 系（ECBS）</th><th>EECBS / EECBS+</th></tr>
+      <tr><td>下界提升 Δlb</td><td>各 w 下都是 0.5–0.6 量级，几乎不随 w 变</td><td>w=1.04 时 <b>5.21</b>，w=1.20 降到 0.64</td></tr>
+      <tr><td>从 CLEANUP 取点的比例</td><td>—</td><td><b>39.6%</b>（w=1.04）→ <b>0.0%</b>（w=1.20）</td></tr>
+      <tr><td>2,000 实例一对一</td><td>独占解出 <b>0</b> 个</td><td>独占解出 <b>444</b> 个；475 个双方都解不出</td></tr>
+      <tr><td>同等成功率下可处理的智能体数</td><td>基准</td><td>约 <b>2 倍</b>（如 den520d）</td></tr>
+      <tr><td>解质量（两者都解出的 1,081 例）</td><td>平均成本 1,967</td><td>平均成本 <b>1,958</b>（未牺牲质量）</td></tr>
+    </table>
+    <div class='split'>
+      <div>总账：1 分钟内、最多 <strong>1,000 个智能体</strong>、解可证明不超过最优 <strong>2%</strong>；同地图上当时最好的最优算法只能到 200 个。</div>
+      <div>对基线全面胜出：6 张图上均优于 ECBS、ECBS+、BCP-7、eMDD-SAT；后两者只在两张小图 + 小 w 时领先。</div>
+    </div>
+  </div>
+
+  <div class='sec'>
+    <h2><i>07</i>局限：别把它读成“解决了”</h2>
+    <div class='grid2'>
+      <div class='card'><h3>ĥ 的模型太粗</h3><p>“整个搜索空间一步误差同分布”是个硬假设。w=1.04 时仍有 39.6% 的扩展花在 CLEANUP，说明紧界下估计确实不准。</p></div>
+      <div class='card'><h3>只有实验，没有复杂度保证</h3><p>界的正确性有证明（式 2），运行时间是纯经验。“抖动被缓解”不等于“不抖动”。</p></div>
+      <div class='card'><h3>质量指标有选择性偏差</h3><p>1,967 vs 1,958 只在双方都解出的实例上算——恰好排除了 ECBS 解不出的那些，也就是 EECBS 真正赢的地方。</p></div>
+      <div class='card'><h3>设定很窄</h3><p>SOC 目标、驻留目标、顶点+对穿冲突、静态离散图、集中式、单位代价、无运动学；连续时间、lifelong 都不在范围内。</p></div>
+    </div>
+    <div class='ladder'>
+      <span class='chip'>26 · CBS 最优</span>
+      <span class='chip'>27 · ECBS 有界次优</span>
+      <span class='chip on'>28 · EECBS 会自学的估计</span>
+      <span class='chip next'>29 · LNS / anytime 或换线</span>
+    </div>
+  </div>
+
+  <div class='foot'>第 28 期 · EECBS（AAAI 2021）· 数字取自正文表述，表格原值未转录 · 配图非论文原图，为阅读辅助重绘</div>
+</div>
