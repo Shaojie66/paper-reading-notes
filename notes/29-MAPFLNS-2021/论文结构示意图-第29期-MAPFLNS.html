@@ -1,0 +1,132 @@
+<title>第29期 MAPF-LNS 随时多智能体寻路 论文结构示意图</title>
+<div class='wrap'>
+<style>
+.wrap{font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;background:#0e1116;color:#e6e9ef;padding:28px 26px 34px;max-width:1000px;margin:0 auto;line-height:1.65}
+.wrap *{box-sizing:border-box}
+.headblock{border-left:4px solid #5b8cff;padding:4px 0 4px 16px;margin-bottom:22px}
+.h1{font-size:26px;font-weight:700;letter-spacing:.5px}
+.sub{color:#8b93a5;font-size:13px;margin-top:6px}
+.kpis{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0 26px}
+.kpi{flex:1 1 180px;background:#161b23;border:1px solid #232b38;border-radius:12px;padding:14px 16px}
+.kpi .n{font-size:26px;font-weight:700;color:#7ea6ff}
+.kpi .l{font-size:12px;color:#8b93a5;margin-top:4px}
+.kpi .d{font-size:12px;color:#c3cad8;margin-top:8px}
+.sec{margin:30px 0 0}
+.h2{font-size:15px;font-weight:700;color:#9fb4d8;letter-spacing:1px;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.h2 i{display:inline-block;width:18px;height:18px;border-radius:5px;background:#5b8cff22;border:1px solid #5b8cff66;color:#7ea6ff;font-style:normal;font-size:11px;text-align:center;line-height:16px}
+.cards{display:flex;gap:12px;flex-wrap:wrap}
+.card{flex:1 1 220px;background:#161b23;border:1px solid #232b38;border-radius:10px;padding:13px 15px}
+.card .t{font-size:13px;font-weight:600;color:#e6e9ef;margin-bottom:6px}
+.card .b{font-size:12.5px;color:#aab3c3}
+.card.warn{border-color:#a86b2e66;background:#1d1710}
+.card.warn .t{color:#f0b877}
+.card.bad{border-color:#a63b3b66;background:#1c1214}
+.card.bad .t{color:#f08a8a}
+.card.good{border-color:#2f7d5a66;background:#101c17}
+.card.good .t{color:#7ee0b0}
+.flow{display:flex;align-items:stretch;gap:0;flex-wrap:wrap}
+.step{flex:1 1 200px;background:#161b23;border:1px solid #232b38;border-radius:10px;padding:12px 14px;position:relative}
+.step .k{font-size:11px;color:#5b8cff;letter-spacing:1px;margin-bottom:4px}
+.step .t{font-size:13px;font-weight:600;margin-bottom:5px}
+.step .b{font-size:12px;color:#a3acbd}
+.arrow{display:flex;align-items:center;justify-content:center;width:26px;color:#4a5a75;font-size:16px;flex:0 0 26px}
+.formula{background:#11151c;border:1px dashed #33405a;border-radius:10px;padding:14px 16px;font-family:'SFMono-Regular',Menlo,monospace;font-size:13px;color:#cfd8e8;text-align:center;overflow-x:auto}
+.formula .hl{color:#7ee0b0}
+.note{font-size:12px;color:#8b93a5;margin-top:8px}
+table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:6px}
+th,td{border-bottom:1px solid #232b38;padding:9px 10px;text-align:left;vertical-align:top}
+th{color:#9fb4d8;font-weight:600;background:#141922}
+td.num{color:#7ea6ff;font-weight:600;white-space:nowrap}
+.tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:999px;border:1px solid #33405a;color:#9fb4d8;margin-left:6px}
+.chain{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:18px}
+.chip{font-size:11.5px;padding:5px 10px;border-radius:999px;background:#161b23;border:1px solid #232b38;color:#8b93a5}
+.chip.on{background:#1b2740;border-color:#5b8cff88;color:#a9c1ff}
+.chip.next{background:#0f1a16;border-color:#2f7d5a66;color:#7ee0b0}
+.dim{color:#6b7385}
+</style>
+
+<div class='headblock'>
+<div class='h1'>MAPF-LNS：不追保证，追迭代次数</div>
+<div class='sub'>第 29 期 · Anytime Multi-Agent Path Finding via Large Neighborhood Search（IJCAI 2021）· 8 页</div>
+</div>
+
+<div class='kpis'>
+<div class='kpi'><div class='n'>36×</div><div class='l'>60 s 内总延误压缩倍数</div><div class='d'>起点是最弱的 PPS 解</div></div>
+<div class='kpi'><div class='n'>1,000+</div><div class='l'>可处理的 agent 规模</div><div class='d'>CBS 系同时间只到几百</div></div>
+<div class='kpi'><div class='n'>74%</div><div class='l'>用 PP 做 repair 反而赢的实例比例</div><div class='d'>对手是 EECBS(1.1) 与 CBS</div></div>
+</div>
+
+<div class='sec'>
+<div class='h2'><i>1</i>问题：谱系两头强、中间空</div>
+<div class='cards'>
+<div class='card'><div class='t'>（有界）最优 · CBS / BCBS / EECBS</div><div class='b'>质量有保证（$w\cdot C^*$），但指数时间：几百个 agent 就 timeout，难例直接 OOM。</div></div>
+<div class='card good'><div class='t'>anytime · 本文要找的中间地带</div><div class='b'>先几秒出解，再随时间变好。已有做法（OA、X*、IMMI、Anytime BCBS）要么只适用稀疏实例，要么迭代太少。</div></div>
+<div class='card'><div class='t'>无界次优 · PP / PPS / 规则型</div><div class='b'>能上千，但解可能差几个数量级；没有质量底线的解在工程上不可用。</div></div>
+</div>
+<div class='note'>诊断：把有界次优算法 anytime 化 = 反复重跑整个问题、只把界收一点，单次迭代成本随界收紧指数上升 → 600 s 内只有个位数迭代（Fig.5）。</div>
+</div>
+
+<div class='sec'>
+<div class='h2'><i>2</i>框架：一个便宜的循环，而不是一次昂贵的搜索</div>
+<div class='flow'>
+<div class='step'><div class='k'>STEP 1</div><div class='t'>初始解</div><div class='b'>任取非最优算法（EECBS(2) / PP / PPS），按地图与密度挑成功率最高的；几秒内拿到 $P$。</div></div>
+<div class='arrow'>→</div>
+<div class='step'><div class='k'>STEP 2 · destroy</div><div class='t'>拆一小群</div><div class='b'>选 $A_s$（$|A_s|=N$），删掉它们的路径 $P_s^-$；其余路径全部冻结。</div></div>
+<div class='arrow'>→</div>
+<div class='step'><div class='k'>STEP 3 · repair</div><div class='t'>当障碍重排</div><div class='b'>把冻结路径视为移动障碍，用任意可处理固定障碍的算法为 $A_s$ 重新规划得到 $P_s^+$。</div></div>
+<div class='arrow'>→</div>
+<div class='step'><div class='k'>STEP 4 · accept</div><div class='t'>只留更好的</div><div class='b'>若 $\sum l(P_s^+) < \sum l(P_s^-)$ 则替换，否则丢弃。超时停止。</div></div>
+</div>
+<div class='note'>目标等价改写：$\sum_i l(p_i) = \sum_i d(s_i,g_i) + \sum_i delay(p_i)$，常数项可去 → 最小化总成本 = 最小化总延误，于是「谁被堵」成为可操作信号。</div>
+</div>
+
+<div class='sec'>
+<div class='h2'><i>3</i>三个正交邻域：按因果、按地点、按随机</div>
+<div class='cards'>
+<div class='card'><div class='t'>Agent-based · 顺藤摸瓜</div><div class='b'>选 tabu 外 delay 最大的 agent，沿其路径随机取时刻，只走「可能更短」的步：$t+1+d(v,g_k) < l(p_k)$；撞到谁就把谁拉进来，直到 $N$ 个。</div></div>
+<div class='card'><div class='t'>Map-based · 路口时空共现</div><div class='b'>从随机路口（度 $\ge 3$）BFS，把在某个时刻 $\pm\Delta$ 窗口内经过该路口的 agent 收入。路口是排序敏感点，换顺序就换成本。</div></div>
+<div class='card'><div class='t'>Random · 最笨但拥挤时最狠</div><div class='b'>均匀随机抽 $N$ 个。拥挤时「谁堵谁」高度耦合，随机容易一次抓到整片纠缠群体。</div></div>
+</div>
+</div>
+
+<div class='sec'>
+<div class='h2'><i>4</i>ALNS：让算子自己配比</div>
+<div class='formula'>w<sub>i</sub> ← <span class='hl'>γ</span> · max{ Σ l(P<sub>s</sub><sup>-</sup>) − Σ l(P<sub>s</sub><sup>+</sup>), 0 } + (1 − <span class='hl'>γ</span>) · w<sub>i</sub>　，γ = 0.01　；　选算子按轮盘赌 w<sub>i</sub>/Σw<sub>j</sub></div>
+<div class='note'>改进量的量纲就是路径长度，与权重同量纲 → 这是滑动平均式跟踪，不是归一化比率。γ=0.01 记忆很长，刻意避免被单次运气带跑。</div>
+</div>
+
+<div class='sec'>
+<div class='h2'><i>5</i>四个反直觉结论</div>
+<table>
+<tr><th>发现</th><th>证据（正文口径）</th></tr>
+<tr><td><b>弱 repair 反而最好</b><br><span class='dim'>局部最优不如多试几次</span></td><td>PP 在 <span class='num'>74%</span> 实例 AUC 优于 EECBS(1.1) 与 CBS；CBS 保证子集最优但慢几十倍</td></tr>
+<tr><td><b>初始解几乎不重要</b></td><td>random 100 agent：起点 299 / 468 / 2,224 延误，终值 138 / 141 / 136</td></tr>
+<tr><td><b>邻域不是越大越好</b></td><td>不拥挤大图 $N$=16 最好，小图 $N$=4/8 更好（改得更好 × 改得更多）</td></tr>
+<tr><td><b>没有算子通吃</b></td><td>单算子各有胜负，ALNS 每场景至少第二、且不比最好差 10% 以上</td></tr>
+</table>
+<div class='note' style='margin-top:12px'>质量面：大图子优上界 <b>≤14%</b>；750 个较易实例中 CBS 解出 199 个最优，本文 171 个达到最优、198 个 ≤1%、最差 1.35%。<b>Table 1–5 的 PDF 抽取列错位，故只引正文数字。</b></div>
+</div>
+
+<div class='sec'>
+<div class='h2'><i>6</i>局限：它买到的是什么，代价是什么</div>
+<div class='cards'>
+<div class='card bad'><div class='t'>无保证 + 纯爬山</div><div class='b'>没有界、没有下界 → 报不出真实 gap；只接受更优解，会卡局部最优。</div></div>
+<div class='card bad'><div class='t'>禁止连锁位移</div><div class='b'>冻结路径当死障碍，一个 agent 让路不能带动一串；$N$ 与「最多 10 轮」是补丁。</div></div>
+<div class='card warn'><div class='t'>依赖初始解</div><div class='b'>若初始算法也解不出（超拥挤 / PPS 失败），整条链起不来。</div></div>
+<div class='card warn'><div class='t'>超参手调 + 设定窄</div><div class='b'>$N$、γ、tabu、Δ 全实验定死；单机、离散时间、驻留目标、SOC。</div></div>
+</div>
+</div>
+
+<div class='chain'>
+<span class='chip'>26 CBS<br><span class='dim'>最优</span></span>
+<span class='dim'>→</span>
+<span class='chip'>27 ECBS<br><span class='dim'>有界次优</span></span>
+<span class='dim'>→</span>
+<span class='chip'>28 EECBS<br><span class='dim'>更紧的界</span></span>
+<span class='dim'>→</span>
+<span class='chip on'>29 MAPF-LNS<br><span class='dim'>放弃保证，换 anytime</span></span>
+<span class='dim'>→</span>
+<span class='chip next'>30 ?<br><span class='dim'>连锁位移 / 学习调参</span></span>
+</div>
+
+</div>
