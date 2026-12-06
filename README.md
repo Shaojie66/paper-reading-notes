@@ -3,7 +3,7 @@
 > AI 学习视角的结构化论文精读归档：每两天一篇，由豆包定时任务自动检索、精读并推送。
 > 每期产出：结构化阅读笔记（Markdown）+ 论文结构示意图（HTML）。
 ![更新频率](https://img.shields.io/badge/Update-every%202%20days-orange)
-![论文数量](https://img.shields.io/badge/%E8%AE%BA%E6%96%87-29%E7%AF%87-blue)
+![论文数量](https://img.shields.io/badge/%E8%AE%BA%E6%96%87-30%E7%AF%87-blue)
 ![选题策略](https://img.shields.io/badge/Strategy-survey%20first%2C%20then%20classics-brightgreen)
 ![开源协议](https://img.shields.io/badge/License-MIT-green)
 ## 仓库内容
@@ -38,6 +38,7 @@
 | 第 27 期 | Suboptimal Variants of the Conflict-Based Search Algorithm（Barer et al., SoCS 2014） | 进阶·多智能体寻路（有界次优的冲突搜索） | 中级 | 已完成 |
 | 第 28 期 | EECBS: A Bounded-Suboptimal Search for Multi-Agent Path Finding（Li, Ruml & Koenig, AAAI 2021） | 进阶·多智能体寻路（在线学习估计与三表选点） | 中级 | 已完成 |
 | 第 29 期 | Anytime Multi-Agent Path Finding via Large Neighborhood Search（Li et al., IJCAI 2021） | 进阶·多智能体寻路（随时算法与大邻域搜索） | 中级 | 已完成 |
+| 第 30 期 | Anytime Multi-Agent Path Finding via Machine Learning-Guided Large Neighborhood Search（Huang et al., AAAI 2022） | 进阶·多智能体寻路（学习打分选择重排邻域） | 中级 | 已完成 |
 > 后续每期生成后会自动追加本表。
 ## 每期交付物
 进入 `notes/<期数>-<论文简称>/` 目录查看：
@@ -75,6 +76,7 @@
 - [x] 进阶：多智能体寻路 · 有界次优冲突搜索（ECBS, SoCS 2014）
 - [x] 进阶：多智能体寻路 · 在线学习估计与三表选点（EECBS, AAAI 2021）
 - [x] 进阶：多智能体寻路 · 随时算法与大邻域搜索（MAPF-LNS, IJCAI 2021）
+- [x] 进阶：多智能体寻路 · 学习打分选择重排邻域（MAPF-ML-LNS, AAAI 2022）
 ## 选题策略
 - 难度：从基础入门论文开始，随期数递增；
 - 方向：深度学习基础、移动机器人覆盖路径规划、AI 伦理与监管、社交媒体与青少年福祉；
@@ -128,7 +130,8 @@
 │   ├── 26-CBS-2012/
 │   ├── 27-ECBS-2014/
 │   ├── 28-EECBS-2021/
-│   └── 29-MAPFLNS-2021/
+│   ├── 29-MAPFLNS-2021/
+│   └── 30-MAPF-ML-LNS-2022/
 └── skills/                 # 配套开源 Skill
     └── efficient-paper-reading/
         ├── SKILL.md
