@@ -1,0 +1,218 @@
+<title>第30期 MAPF-ML-LNS 学习引导的大邻域搜索 论文结构示意图</title>
+<style>
+  .wrap{max-width:1080px;margin:0 auto;padding:32px 24px 56px;background:#f6f7f9;color:#1c2430;
+        font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;
+        line-height:1.65;font-size:15px;box-sizing:border-box;}
+  .wrap *{box-sizing:border-box;}
+  .headblock{padding:26px 28px 22px;background:#10203a;border-radius:16px;color:#eef3fb;}
+  .headblock h1{margin:0 0 6px;font-size:25px;letter-spacing:.4px;font-weight:700;}
+  .headblock .sub{margin:0;color:#9fb3d1;font-size:14px;}
+  .chips{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;}
+  .chip{padding:4px 11px;border-radius:20px;font-size:12.5px;background:rgba(255,255,255,.09);
+        border:1px solid rgba(255,255,255,.16);color:#d7e3f5;}
+  .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0 8px;}
+  .kpi{background:#fff;border-radius:14px;padding:16px 18px;border:1px solid #e3e7ee;}
+  .kpi .num{font-size:27px;font-weight:750;color:#0f5f96;letter-spacing:-.5px;}
+  .kpi .lab{margin-top:4px;font-size:12.5px;color:#5c6b80;line-height:1.5;}
+  section{margin-top:26px;}
+  .stitle{display:flex;align-items:baseline;gap:10px;margin:0 0 12px;}
+  .stitle .no{font-size:12px;font-weight:700;color:#fff;background:#0f5f96;border-radius:5px;padding:2px 7px;}
+  .stitle h2{margin:0;font-size:17.5px;font-weight:700;color:#152238;letter-spacing:.2px;}
+  .card{background:#fff;border:1px solid #e3e7ee;border-radius:14px;padding:16px 18px;}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .row3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+  .gray{background:#fbfcfe;}
+  h3{margin:0 0 8px;font-size:14.5px;color:#0f5f96;font-weight:700;}
+  p{margin:0 0 8px;}
+  p:last-child{margin-bottom:0;}
+  ul{margin:6px 0 0;padding-left:18px;}
+  li{margin:3px 0;}
+  .flow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;align-items:stretch;}
+  .step{background:#fff;border:1px solid #dbe3ee;border-radius:12px;padding:13px 14px;position:relative;}
+  .step .n{font-size:11.5px;font-weight:700;color:#0f5f96;letter-spacing:.6px;}
+  .step .t{margin-top:4px;font-size:14px;font-weight:650;color:#1c2430;}
+  .step .d{margin-top:5px;font-size:12.5px;color:#5c6b80;line-height:1.55;}
+  .step.hot{background:#f2f8fd;border-color:#b9d6ec;}
+  .formula{margin:10px 0 0;padding:13px 16px;background:#f4f7fb;border-left:4px solid #0f5f96;border-radius:8px;
+           font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;color:#20364f;
+           white-space:pre-wrap;line-height:1.7;overflow-x:auto;}
+  .note{margin-top:10px;font-size:12.5px;color:#6b7a8f;}
+  table{width:100%;border-collapse:collapse;font-size:13px;}
+  th,td{padding:8px 10px;text-align:left;border-bottom:1px solid #e8ecf3;vertical-align:top;}
+  th{background:#f4f7fb;color:#33465e;font-weight:650;font-size:12.5px;}
+  td.b{font-weight:650;color:#0f5f96;}
+  td.s{color:#6b7a8f;font-size:12.5px;}
+  .lim{background:#fff;border:1px solid #e3e7ee;border-left:4px solid #c0504d;border-radius:10px;padding:13px 15px;}
+  .lim .t{font-weight:700;font-size:13.5px;color:#8f3b39;margin-bottom:4px;}
+  .lim .d{font-size:12.5px;color:#4c5b6e;line-height:1.6;}
+  .chain{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-top:16px;}
+  .chain .c{padding:5px 11px;border-radius:18px;background:#fff;border:1px solid #dbe3ee;font-size:12.5px;color:#3d4f66;}
+  .chain .now{background:#10203a;border-color:#10203a;color:#fff;font-weight:650;}
+  .chain .q{color:#93a3b8;border-style:dashed;}
+  .arrow2{color:#a9b8ca;font-size:12px;}
+  .foot{margin-top:26px;padding-top:14px;border-top:1px solid #e3e7ee;font-size:12px;color:#8391a5;text-align:center;}
+  @media (max-width:760px){
+    .kpis,.row2,.row3,.flow{grid-template-columns:1fr;}
+    .headblock h1{font-size:20px;}
+  }
+</style>
+<div class='wrap'>
+
+  <div class='headblock'>
+    <h1>MAPF-ML-LNS：不学怎么拆，只学拆哪一组</h1>
+    <p class='sub'>把 MAPF-LNS 的随机破坏换成一次线性打分 · AAAI 2022 · Huang, Li, Koenig, Dilkina（USC）</p>
+    <div class='chips'>
+      <span class='chip'>第 30 期</span>
+      <span class='chip'>多智能体寻路 · 第五期</span>
+      <span class='chip'>任何时间算法（anytime）</span>
+      <span class='chip'>大邻域搜索（LNS）</span>
+      <span class='chip'>学习排序（learning to rank）</span>
+    </div>
+  </div>
+
+  <div class='kpis'>
+    <div class='kpi'>
+      <div class='num'>43–97%</div>
+      <div class='lab'>城图与两张游戏图上，原版 LNS 的 AUC 比本文更差多少（越小越快变好）</div>
+    </div>
+    <div class='kpi'>
+      <div class='num'>5.4–7.0 / 20</div>
+      <div class='lab'>学到的排序器把最优候选排到第几位（随机基线是 10.5）</div>
+    </div>
+    <div class='kpi'>
+      <div class='num'>19–33%</div>
+      <div class='lab'>相对 oracle 的 regret：没学会精确排序，但学会了别选烂的</div>
+    </div>
+  </div>
+
+  <section>
+    <div class='stitle'><span class='no'>01</span><h2>问题：能算的选不对，选对的算不起</h2></div>
+    <div class='row2'>
+      <div class='card'>
+        <h3>原版 LNS 的浪费</h3>
+        <p>每轮用随机破坏启发式造一个 agent 集合 <b>A</b>，删路径、用 PP 重排、有改进就收。</p>
+        <p class='note'>同一启发式能造出的集合数在 |A| 上指数级，实际只取「第一个随机生成的」。大量集合重排完零改进，60 秒里白烧一次迭代。</p>
+      </div>
+      <div class='card'>
+        <h3>oracle 的代价</h3>
+        <p>每轮抽 20 个候选、全重排、留最好 —— 曲线明显更低，但 100 次重排要 &gt;16 秒。</p>
+        <p class='note'>同规模原版只要 0.8 秒，正好差 20 倍 = 样本数 S。老师可以用，选手不能用。</p>
+      </div>
+    </div>
+    <div class='card gray' style='margin-top:14px;'>
+      <h3>所以问题被重新表述</h3>
+      <p>不是「预测某集合能改进多少」（回归，标签噪声大），而是「在 20 个候选里排队」（学习排序），而且只要求排对头部 —— 后 15 名谁先谁后无所谓。</p>
+    </div>
+  </section>
+
+  <section>
+    <div class='stitle'><span class='no'>02</span><h2>方法：四步循环，只改第一步的选择</h2></div>
+    <div class='flow'>
+      <div class='step'>
+        <div class='n'>STEP 1</div>
+        <div class='t'>抽 20 个候选</div>
+        <div class='d'>两个破坏启发式按 ALNS 权重二选一；集合大小从 5 到 16 均匀抽。</div>
+      </div>
+      <div class='step hot'>
+        <div class='n'>STEP 2</div>
+        <div class='t'>算 136 维特征</div>
+        <div class='d'>每个 agent 17 维；对集合内、集合外分别取 min/max/sum/avg，得 4×17×2 维，归一化。</div>
+      </div>
+      <div class='step hot'>
+        <div class='n'>STEP 3</div>
+        <div class='t'>线性打分排序</div>
+        <div class='d'>一次点积，微秒级。按分数降序排好，只排头部有意义。</div>
+      </div>
+      <div class='step'>
+        <div class='n'>STEP 4</div>
+        <div class='t'>顺次 replan，改进即停</div>
+        <div class='d'>不是一个就收工：按序往下试，一旦有改进立刻丢弃剩余候选、重算特征进下一轮。</div>
+      </div>
+    </div>
+    <p class='note'>训练成本可以在 2–8 小时（单 CPU，每图），因为求解只有 60 秒 —— 老师贵、学生必须便宜，这是整篇的成本结构。</p>
+  </section>
+
+  <section>
+    <div class='stitle'><span class='no'>03</span><h2>特征与标签：故意做粗，才学得动</h2></div>
+    <div class='row2'>
+      <div class='card'>
+        <h3>17 维 agent 特征</h3>
+        <ul>
+          <li><b>静态</b>：起终点距离、起点与终点行列号、目标点度数</li>
+          <li><b>动态</b>：delay、delay 与距离之比</li>
+          <li><b>拥塞</b>：路径上 heat 值的 min / max / sum / avg（heat = 顶点被占用的时间步数）</li>
+          <li><b>地形</b>：停在度数为 1–4 的顶点上的步数</li>
+        </ul>
+        <p class='note'>用聚合统计量代替逐个 agent 的序列，线性模型才够用；代价是抹掉了「谁堵了谁」的拓扑。</p>
+      </div>
+      <div class='card'>
+        <h3>软标签：2 / 1 / 0</h3>
+        <p>取 oracle 排序中 75% 与 50% 分位处的改进量 α ≥ β：</p>
+        <div class='formula'>y_A = 1[Δ_A ≥ α] + 1[Δ_A ≥ β]</div>
+        <p class='note'>前 25% 记 2，前 50% 记 1，其余记 0。不要求复现完整排序，只要求别把好的排进差堆。标签里每个 Δ 取 6 次随机 PP 的平均 —— 因为 PP 本身带随机优先级。</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class='stitle'><span class='no'>04</span><h2>学习：线性 SVM-rank + DAgger</h2></div>
+    <div class='card'>
+      <div class='formula'>π(φ(A)) = wᵀ φ(A)
+
+L(w) = Σ_A l(y_A, ŷ_A) + (C/2)·‖w‖²      C = 0.1
+l(y_A, ŷ_A) = 被颠倒的成对比例 / 总成对数</div>
+      <p style='margin-top:12px;'>训练用 Algorithm 2，本质是 <b>DAgger + forward training</b>：跑 T = 100 轮，每轮用当前 π_t 真的驱动一次搜索，把新遇到的状态补进数据集，再重训，最后用验证集挑最好的那一版。</p>
+      <p class='note'>为什么必须这样：选择策略会改变后续遇到的解状态，只用 oracle 自己的轨迹训练会有分布偏移。这一步很多「学习引导搜索」的工作会漏掉。</p>
+    </div>
+  </section>
+
+  <section>
+    <div class='stitle'><span class='no'>05</span><h2>结果：赢在选得准，不是试得多</h2></div>
+    <div class='card'>
+      <table>
+        <tr><th>地图（60 秒终值，总延误）</th><th>原版 LNS</th><th>ML-S（同图训练）</th><th>ML-O（跨图训练）</th></tr>
+        <tr><td>den520d · 400 agent</td><td class='s'>1,327</td><td class='b'>778</td><td>1,121</td></tr>
+        <tr><td>Paris · 250 agent</td><td class='s'>229</td><td class='b'>110</td><td>128</td></tr>
+        <tr><td>warehouse · 300 agent</td><td class='s'>4,719</td><td>3,852</td><td class='b'>3,547</td></tr>
+        <tr><td>ost003d · 200 agent</td><td class='s'>458</td><td class='b'>332</td><td>372</td></tr>
+        <tr><td>random-32-32 · 300 agent</td><td class='s'>4,460</td><td class='b'>3,754</td><td>4,301</td></tr>
+      </table>
+      <div class='row3' style='margin-top:14px;'>
+        <div class='card gray' style='padding:12px 14px;'>
+          <h3 style='font-size:13.5px;'>跨图泛化接近同图</h3>
+          <p class='note'>没见过测试图也能显著赢，说明「好邻域」的判据主要是地图无关的。</p>
+        </div>
+        <div class='card gray' style='padding:12px 14px;'>
+          <h3 style='font-size:13.5px;'>更少的 replan</h3>
+          <p class='note'>特征与打分很便宜，而它平均比原版做的重排次数更少。</p>
+        </div>
+        <div class='card gray' style='padding:12px 14px;'>
+          <h3 style='font-size:13.5px;'>重要特征可解释</h3>
+          <p class='note'>五张图都是 delay 类最重要；其次是路口（度 2/3）停留步数。</p>
+        </div>
+      </div>
+      <p class='note' style='margin-top:12px;'>反例：random 图收益最小，250 / 350 agent 时 ML-S 反而输（胜/负 10/15、11/12）；重训更大 agent 数也没救回来，作者留作 future work。</p>
+    </div>
+  </section>
+
+  <section>
+    <div class='stitle'><span class='no'>06</span><h2>局限：只学选择，天花板不在模型里</h2></div>
+    <div class='row2'>
+      <div class='lim'><div class='t'>只学挑，不学造</div><div class='d'>候选仍由两个手工启发式 + 均匀 |A| 生成。最优邻域若不在 20 个样本里，排得再准也没用。</div></div>
+      <div class='lim'><div class='t'>线性 + 聚合 = 双重压缩</div><div class='d'>学不到特征交互，也丢了个体结构。作者试过 GCN，指标更好但算力开销大到直接弃用。</div></div>
+      <div class='lim'><div class='t'>每图重训 2–8 小时</div><div class='d'>ML-O 缓解但并非处处更好；部署到新场景仍要先付一次训练成本。</div></div>
+      <div class='lim'><div class='t'>继承上一期的结构限制</div><div class='d'>repair 仍把其余路径当死障碍、禁止连锁位移；仍是单调爬山；仍无下界，报的 suboptimality 是高估值。</div></div>
+    </div>
+  </section>
+
+  <div class='chain'>
+    <span class='c'>26 · CBS 2012</span><span class='arrow2'>→</span>
+    <span class='c'>27 · ECBS 2014</span><span class='arrow2'>→</span>
+    <span class='c'>28 · EECBS 2021</span><span class='arrow2'>→</span>
+    <span class='c'>29 · MAPF-LNS 2021</span><span class='arrow2'>→</span>
+    <span class='c now'>30 · ML-LNS 2022</span><span class='arrow2'>→</span>
+    <span class='c q'>31 · 待定</span>
+  </div>
+
+  <div class='foot'>第 30 期 · 每两天一篇 · 结构化笔记见同目录 Markdown ｜ 数字口径：60 秒运行上限、5 张 MAPF benchmark 图、每档 25 个测试实例</div>
+</div>
