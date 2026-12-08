@@ -1,0 +1,185 @@
+<title>第31期 OnDemCPP 按需在线多机器人覆盖 论文结构示意图</title>
+<div class='wrap'>
+  <div class='headblock'>
+    <div class='eyebrow'>论文结构示意图 · 第 31 期 · ICRA 2024</div>
+    <div class='h1'>OnDemCPP：不给「还有路可走」的人重新规划</div>
+    <div class='sub'>Online On-Demand Multi-Robot Coverage Path Planning — Mitra &amp; Saha, IIT Kanpur</div>
+    <div class='kpis'>
+      <div class='kpi'><div class='kv'>51–74%</div><div class='kl'>每轮实际参与重规划的机器人占 R 的比例 R*/R</div></div>
+      <div class='kpi'><div class='kv'>1.5–2.7×</div><div class='kl'>512 台机器人时完工时间 T<sub>m</sub> 的加速倍数</div></div>
+      <div class='kpi'><div class='kv'>3338.8→894.0 s</div><div class='kl'>Paris 512 台的计算时间 T<sub>c</sub>（约 −73%）</div></div>
+    </div>
+  </div>
+
+  <div class='sec'>
+    <div class='secno'>01</div>
+    <div class='sectitle'>问题：每轮全员重规划，等于把算好的东西扔掉重算</div>
+    <div class='two'>
+      <div class='card'>
+        <div class='tag'>GAMRCPP（IROS 2022）的两个瓶颈</div>
+        <div class='row'><span class='dot'></span><div><b>全员同步规划</b>：每个 horizon 都要为全部 R 台解一次 MTSP 指派 + 冲突消解，R=512 时计算量随地图一起爆。</div></div>
+        <div class='row'><span class='dot'></span><div><b>截断即丢弃</b>：horizon 长度取最短路径，长路径的尾巴被扔掉，下一轮再花时间给这些人找一个「更好的目标」。</div></div>
+      </div>
+      <div class='card accent'>
+        <div class='tag'>作者的观察（全篇支点）</div>
+        <div class='quote'>机器人多的时候，上一轮结束时手上还有剩余路径的人才是多数。<br>对他们重规划＝花大代价改一个本来就能走完的计划。</div>
+        <div class='note'>代价：不重规划不是免费的——这些人的<b>目标被锁住</b>，<b>剩余路径变成别人的障碍</b>。全篇的技术难点都在这两条约束上。</div>
+      </div>
+    </div>
+    <div class='strip'>目标：未知地图、R 台同构机器人、等长路径、不撞格不互换，且并集覆盖全部 W<sub>free</sub>（Problem 1）</div>
+  </div>
+
+  <div class='sec'>
+    <div class='secno'>02</div>
+    <div class='sectitle'>机制：双端循环 + 剩余路径当资产</div>
+    <div class='flow'>
+      <div class='step'><div class='sn'>1</div><div class='st'>机器人上报局部视图</div><div class='sd'>W<sup>i</sup> = ⟨未探索, 障碍, 目标, 已覆盖⟩，四向测距只看邻格</div></div>
+      <div class='arrow'>→</div>
+      <div class='step'><div class='sn'>2</div><div class='st'>CP 增量融合全局视图</div><div class='sd'>已覆盖剔除目标与障碍；机器人互相当成障碍，靠「已覆盖」纠正</div></div>
+      <div class='arrow'>→</div>
+      <div class='step'><div class='sn'>3</div><div class='st'>只给参与者规划</div><div class='sd'>σ<sub>rem</sub>=NULL 才参与；上轮 inactive 一并拉进来</div></div>
+      <div class='arrow'>→</div>
+      <div class='step'><div class='sn'>4</div><div class='st'>按最短路径截断</div><div class='sd'>λ = min |σ|；尾巴存 σ<sub>rem</sub>，终点进 W̃<sub>g</sub> 保留</div></div>
+    </div>
+    <div class='split'>
+      <div class='splitcard'><b>有剩余路径 → non-participant</b><div>本轮不重规划，沿 σ<sub>rem</sub> 继续走；天然高优先级</div></div>
+      <div class='splitcard'><b>无剩余路径 → participant</b><div>进入指派 + 优先级规划；必须避让 σ<sub>rem</sub></div></div>
+    </div>
+    <div class='strip'>提前退出：若 W<sub>g</sub> \ W̃<sub>g</sub> = ∅（没有可分配新目标），整轮跳过重规划，只让 non-participant 前进</div>
+  </div>
+
+  <div class='sec'>
+    <div class='secno'>03</div>
+    <div class='sectitle'>参与者规划：四层近似，每层都拿最优性换规模</div>
+    <div class='four'>
+      <div class='card2'><div class='num'>A</div><div class='ct'>代价最优指派</div><div class='cd'>全对全 A* 得代价矩阵 Δ，匈牙利算法求 Γ；R* &gt; G* 时有人拿到 NULL 就地不动。</div><div class='loss'>近似：目标被 W̃<sub>g</sub> 锁死</div></div>
+      <div class='card2'><div class='num'>B</div><div class='ct'>不可行路径修复</div><div class='cd'>两类：<b>crossover</b>（压线/起点互压）、<b>nested</b>（起终点嵌在对方路径）。贪心 kill &amp; revive 重指派。</div><div class='loss'>近似：贪心，无近似比</div></div>
+      <div class='card2'><div class='num'>C</div><div class='ct'>先序与破环</div><div class='cd'>路径重叠算相对先序 Θ<sub>r</sub>，拓扑排序得 Θ<sub>a</sub>；有环则取最大无圈子图近似破环。</div><div class='loss'>近似：破环会误杀参与者</div></div>
+      <div class='card2'><div class='num'>D</div><div class='ct'>时间偏移</div><div class='cd'>按 Θ<sub>a</sub> 算起点等待步数 Υ，即离散版 vertex holding；无法用等待化解就置为 inactive。</div><div class='loss'>近似：只能原地空转</div></div>
+    </div>
+    <div class='formula'>
+      <div class='fitem'><span class='fx'>λ = min<sub>i∈[R]</sub> { |σ<sub>all</sub><sup>i</sup>| &gt; 0 }</span><span class='fd'>horizon 长度＝最短活动路径</span></div>
+      <div class='fitem'><span class='fx'>T<sub>m</sub> = T<sub>c</sub> + T<sub>p</sub> , T<sub>p</sub> = T<sub>Halt</sub> + T<sub>non-Halt</sub></span><span class='fd'>通信时间忽略；四个分量必须分开看</span></div>
+    </div>
+  </div>
+
+  <div class='sec'>
+    <div class='secno'>04</div>
+    <div class='sectitle'>结果：算得少、走得长，净收益随 R 放大</div>
+    <table>
+      <thead><tr><th>地图（W<sub>free</sub>）</th><th>128 台</th><th>256 台</th><th>512 台</th><th>机型</th></tr></thead>
+      <tbody>
+        <tr><td>W1 w_woundedcoast 578×642（34,020）</td><td class='bad'>0.9</td><td>1.1</td><td>1.8</td><td>四旋翼</td></tr>
+        <tr><td>W2 Paris_256 256×256（47,240）</td><td>1.1</td><td>1.7</td><td class='good'>2.7</td><td>四旋翼</td></tr>
+        <tr><td>W3 Berlin_1_256 256×256（47,540）</td><td>1.1</td><td>1.6</td><td>2.6</td><td>四旋翼</td></tr>
+        <tr><td>W4 Boston_0_256 256×256（47,768）</td><td>1.1</td><td>1.6</td><td>2.6</td><td>四旋翼</td></tr>
+        <tr><td>W5 maze-128-128-2 128×128（10,858）</td><td class='bad'>0.6</td><td class='bad'>0.8</td><td>1.5</td><td>TurtleBot</td></tr>
+        <tr><td>W6 zden520d 257×256（28,178）</td><td>1.0</td><td>1.3</td><td>2.1</td><td>TurtleBot</td></tr>
+        <tr><td>W7 warehouse 164×340（38,756）</td><td>1.2</td><td>1.6</td><td>2.4</td><td>TurtleBot</td></tr>
+        <tr><td>W8 brc202d 481×530（43,151）</td><td>1.1</td><td>1.4</td><td>2.2</td><td>TurtleBot</td></tr>
+      </tbody>
+    </table>
+    <div class='cap'>表内为完工时间加速倍数（GAMRCPP / OnDemCPP），每格是 10 次不同初始部署的均值；8 张地图取自 MAPF 基准集。</div>
+    <div class='three'>
+      <div class='concl'><b>计算时间</b>大幅下降：重规划规模从 R 降到 R*，Paris 512 台 −73%。</div>
+      <div class='concl'><b>执行时间</b>变差：目标被锁 → 走更远；冲突 → 起点等待，T<sub>non-Halt</sub> 多 7%–57%。</div>
+      <div class='concl'><b>净收益随 R 放大</b>：128 台 0.6–1.2×，512 台 1.5–2.7×，机器人才是收益来源。</div>
+    </div>
+    <div class='warn'>两处诚实的反例：① 128 台时 R*≈R，收益还没出现，W1 反而 0.9；② 窄通道 maze 全程吃亏（0.6/0.8/1.5）——作者自陈约束把灵活性压死了。</div>
+  </div>
+
+  <div class='sec'>
+    <div class='secno'>05</div>
+    <div class='sectitle'>局限：四条硬假设 + 四层近似 + 一个单点</div>
+    <div class='four'>
+      <div class='lim'><div class='lt'>假设</div><div class='ld'>无故障、同构、通信可靠零延迟、定位已知、边界已知、W<sub>free</sub> 强连通。通信一有延迟，「同步等长 horizon」的前提就没了。</div></div>
+      <div class='lim'><div class='lt'>最优性</div><div class='ld'>指派、修复、破环、截断四层近似叠加，单轮路径质量无保证，论文未给近似比。</div></div>
+      <div class='lim'><div class='lt'>只改调度层</div><div class='ld'>内核仍是 goal assignment + prioritized planning；CBS 系完备搜索与 anytime 局部搜索都没进来。</div></div>
+      <div class='lim'><div class='lt'>中心瓶颈</div><div class='ld'>最坏 O(|W|⁴)，512 台摊薄的是常数不是阶；地图再大一个量级就要分区。</div></div>
+    </div>
+    <div class='strip'>实验面：只对比 GAMRCPP 一个基线；真实实验仅 2 台 TurtleBot2（室内 5×10，格 0.61 m，Vicon）+ 3 架四旋翼（室外 10×10，格 5 m），规模结论全来自仿真</div>
+  </div>
+
+  <div class='sec'>
+    <div class='secno'>06</div>
+    <div class='sectitle'>在第 26–31 期这条线上站哪</div>
+    <div class='chain'>
+      <div class='ch'>26 CBS<div class='chs'>完备</div></div>
+      <div class='ch'>27 ECBS<div class='chs'>有界</div></div>
+      <div class='ch'>28 EECBS<div class='chs'>更紧的界</div></div>
+      <div class='ch'>29 MAPF-LNS<div class='chs'>anytime</div></div>
+      <div class='ch'>30 ML-LNS<div class='chs'>学习挑邻域</div></div>
+      <div class='ch on'>31 OnDemCPP<div class='chs'>挑「谁」重规划</div></div>
+      <div class='ch next'>32 ?<div class='chs'>待定</div></div>
+    </div>
+    <div class='strip'>同一件事的两种问法：30 期问「重排哪一群 agent」，31 期问「哪些机器人还值得重排」——重规划预算花在谁身上。</div>
+  </div>
+
+  <div class='foot'>本图据 arXiv:2303.00047v3 全文与 Table I（300 dpi 渲染逐格核对）绘制；HTML 单文件、无外部依赖。</div>
+</div>
+
+<style>
+.wrap{max-width:980px;margin:0 auto;padding:28px 20px 40px;background:#f7f6f3;color:#1d1d1b;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;line-height:1.65;font-size:15px}
+.headblock{border-left:4px solid #b4451f;padding:2px 0 2px 16px;margin-bottom:26px}
+.eyebrow{font-size:12px;letter-spacing:.14em;color:#b4451f;text-transform:uppercase}
+.h1{font-size:30px;font-weight:700;line-height:1.28;margin:8px 0 8px}
+.sub{font-size:14px;color:#6b6a66}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+.kpi{background:#fff;border:1px solid #e3e0d8;border-radius:10px;padding:12px 14px}
+.kv{font-size:19px;font-weight:700;color:#b4451f;font-variant-numeric:tabular-nums}
+.kl{font-size:12px;color:#6b6a66;margin-top:4px}
+.sec{margin:26px 0 0;padding-top:18px;border-top:1px solid #dedad0}
+.secno{font-size:12px;letter-spacing:.16em;color:#9a9891}
+.sectitle{font-size:20px;font-weight:700;margin:2px 0 14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{background:#fff;border:1px solid #e3e0d8;border-radius:10px;padding:14px 16px}
+.card.accent{background:#fdf6f2;border-color:#e8c9b8}
+.tag{font-size:12px;font-weight:700;color:#8a5a3a;letter-spacing:.02em;margin-bottom:8px}
+.row{display:flex;gap:8px;margin:8px 0;font-size:14px}
+.dot{width:6px;height:6px;border-radius:50%;background:#b4451f;flex:0 0 6px;margin-top:8px}
+.quote{font-size:14px;color:#7a2f12;border-left:3px solid #c96236;padding-left:10px;margin:4px 0 10px}
+.note{font-size:13px;color:#4a4944;background:#fff;border:1px dashed #e0cbbf;border-radius:8px;padding:9px 11px}
+.strip{margin-top:12px;font-size:13px;color:#4a4944;background:#efece5;border-radius:8px;padding:9px 12px}
+.flow{display:grid;grid-template-columns:1fr 22px 1fr 22px 1fr 22px 1fr;align-items:stretch;gap:6px}
+.step{background:#fff;border:1px solid #e3e0d8;border-radius:10px;padding:12px}
+.sn{font-size:11px;color:#9a9891;font-weight:700}
+.st{font-size:14px;font-weight:700;margin:2px 0 6px}
+.sd{font-size:12px;color:#6b6a66}
+.arrow{display:flex;align-items:center;justify-content:center;color:#b4451f;font-size:16px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
+.splitcard{background:#fff;border:1px solid #e3e0d8;border-radius:10px;padding:12px 14px;font-size:13px}
+.splitcard b{display:block;font-size:14px;margin-bottom:4px}
+.splitcard:nth-child(2){background:#eef3ee;border-color:#cddbcd}
+.four{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.card2{background:#fff;border:1px solid #e3e0d8;border-radius:10px;padding:13px 15px;position:relative}
+.num{position:absolute;right:12px;top:10px;width:22px;height:22px;border-radius:50%;background:#b4451f;color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.ct{font-size:15px;font-weight:700;margin-bottom:5px}
+.cd{font-size:13px;color:#4a4944}
+.loss{margin-top:8px;font-size:12px;color:#9a4a22;background:#fdf1ea;border-radius:6px;padding:4px 8px;display:inline-block}
+.formula{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.fitem{background:#1d1d1b;color:#f4f1ea;border-radius:10px;padding:13px 15px}
+.fx{display:block;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:15px;color:#ffd9a8}
+.fd{display:block;font-size:12px;color:#b9b5ab;margin-top:5px}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden;font-size:13px}
+th,td{padding:8px 10px;border-bottom:1px solid #ece9e1;text-align:left}
+th{background:#efece5;font-size:12px;color:#5a5852;font-weight:700}
+td:nth-child(2),td:nth-child(3),td:nth-child(4){text-align:center;font-variant-numeric:tabular-nums;font-weight:600}
+td:last-child{color:#6b6a66;font-size:12px}
+.good{color:#1f6b3a}
+.bad{color:#a8321c}
+.cap{font-size:12px;color:#8a8880;margin:8px 0 12px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.concl{background:#fff;border:1px solid #e3e0d8;border-radius:10px;padding:12px 13px;font-size:13px}
+.concl b{color:#b4451f}
+.warn{margin-top:12px;font-size:13px;color:#7a2f12;background:#fdf1ea;border-left:3px solid #c96236;border-radius:8px;padding:9px 12px}
+.lim{background:#fff;border:1px solid #e3e0d8;border-radius:10px;padding:13px 15px}
+.lt{font-size:12px;letter-spacing:.08em;color:#b4451f;font-weight:700;margin-bottom:4px}
+.ld{font-size:13px;color:#4a4944}
+.chain{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.ch{background:#fff;border:1px solid #e3e0d8;border-radius:9px;padding:10px 8px;text-align:center;font-size:13px;font-weight:600}
+.chs{font-size:11px;color:#8a8880;font-weight:400;margin-top:2px}
+.ch.on{background:#b4451f;color:#fff;border-color:#b4451f}
+.ch.on .chs{color:#ffe4d6}
+.ch.next{opacity:.55}
+.foot{margin-top:26px;font-size:12px;color:#9a9891;text-align:center}
+</style>
