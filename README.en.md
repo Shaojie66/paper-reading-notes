@@ -3,7 +3,7 @@
 > A structured archive of paper reading notes from an AI learner's perspective — one paper every two days, automatically searched, read and pushed by a scheduled Doubao task.
 > Each issue ships: a structured reading note (Markdown) + a paper structure diagram (HTML).
 ![Update](https://img.shields.io/badge/Update-every%202%20days-orange)
-![Papers](https://img.shields.io/badge/Papers-31-blue)
+![Papers](https://img.shields.io/badge/Papers-32-blue)
 ![Strategy](https://img.shields.io/badge/Strategy-survey%20first%2C%20then%20classics-brightgreen)
 ![License](https://img.shields.io/badge/License-MIT-green)
 ## Contents
@@ -40,6 +40,7 @@
 | 29 | Anytime Multi-Agent Path Finding via Large Neighborhood Search (Li et al., IJCAI 2021) | Advanced · multi-agent path finding (anytime search, large neighborhood search) | Intermediate | Done |
 | 30 | Anytime Multi-Agent Path Finding via Machine Learning-Guided Large Neighborhood Search (Huang et al., AAAI 2022) | Advanced · multi-agent path finding (learned scoring of repair neighborhoods) | Intermediate | Done |
 | 31 | Online On-Demand Multi-Robot Coverage Path Planning (Mitra & Saha, ICRA 2024) | Advanced · multi-robot coverage (online on-demand replanning) | Intermediate | Done |
+| 32 | On the Dangers of Stochastic Parrots: Can Language Models Be Too Big? (Bender, Gebru, McMillan-Major & Shmitchell, FAccT 2021) | Frontier · AI ethics (costs of scale and stochastic parrots) | Intermediate | Done |
 > New issues are appended automatically.
 ## Per-Issue Deliverables
 Inside `notes/<issue>-<paper-short-name>/`:
@@ -79,6 +80,7 @@ Progression: survey first, then classics, then discovery tools.
 - [x] Advanced: multi-agent path finding · anytime search and large neighborhood search (MAPF-LNS, IJCAI 2021)
 - [x] Advanced: multi-agent path finding · learned scoring of repair neighborhoods (MAPF-ML-LNS, AAAI 2022)
 - [x] Advanced: multi-robot coverage · online on-demand replanning (OnDemCPP, ICRA 2024)
+- [x] Frontier: AI ethics · costs of scale and stochastic parrots (Stochastic Parrots, FAccT 2021)
 ## Topic Strategy
 - Difficulty: starts from beginner-friendly papers and increases issue by issue;
 - Directions: deep learning fundamentals, coverage path planning for mobile robots, AI ethics & regulation, social media & youth wellbeing;
@@ -134,7 +136,8 @@ The **efficient-paper-reading** skill that powers this workflow is also open-sou
 │   ├── 28-EECBS-2021/
 │   ├── 29-MAPFLNS-2021/
 │   ├── 30-MAPF-ML-LNS-2022/
-│   └── 31-OnDemCPP-2024/
+│   ├── 31-OnDemCPP-2024/
+│   └── 32-StochasticParrots-2021/
 └── skills/                 # bundled open-source skill
     └── efficient-paper-reading/
         ├── SKILL.md
