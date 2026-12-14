@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang='zh-CN'>
+<meta charset='utf-8'>
+<title>第33期 Datasheets for Datasets 论文结构示意图</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,'PingFang SC','Helvetica Neue',Arial,sans-serif;background:#f4f2ed;color:#1d2433;line-height:1.65;padding:32px 20px 56px}
+.page{max-width:1080px;margin:0 auto}
+.headblock{background:#1d2433;color:#f4f2ed;border-radius:14px;padding:30px 32px 26px}
+.kicker{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#c9a227;font-weight:600}
+.h1{font-size:30px;line-height:1.25;margin:10px 0 8px;font-weight:700}
+.sub{font-size:14px;color:#b8bfcc}
+.kpi{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.kpi div{flex:1 1 150px;background:#2a3244;border-radius:10px;padding:12px 14px}
+.kpi b{display:block;font-size:22px;color:#e8c96a;line-height:1.2}
+.kpi span{font-size:12px;color:#a9b1c0}
+.sec{margin-top:26px;background:#fff;border-radius:14px;padding:22px 24px;border:1px solid #e3ded2}
+.sec-h{display:flex;align-items:baseline;gap:10px;margin-bottom:14px}
+.num{font-size:12px;font-weight:700;color:#8a6d1f;background:#f6e7b8;border-radius:6px;padding:3px 8px;letter-spacing:.06em}
+.sec-t{font-size:17px;font-weight:700;color:#1d2433}
+.note{font-size:13px;color:#6b7280;margin-bottom:14px}
+.cards{display:flex;flex-wrap:wrap;gap:12px}
+.card{flex:1 1 220px;background:#faf8f3;border:1px solid #e8e2d4;border-left:3px solid #c9a227;border-radius:10px;padding:12px 14px}
+.card h3{font-size:13px;color:#8a6d1f;margin-bottom:6px;letter-spacing:.02em}
+.card p{font-size:13px;color:#333a49}
+.flow{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch}
+.step{flex:1 1 180px;background:#faf8f3;border:1px solid #e8e2d4;border-radius:10px;padding:12px 14px;position:relative}
+.step em{position:absolute;top:-9px;left:12px;font-style:normal;font-size:11px;font-weight:700;color:#fff;background:#1d2433;border-radius:5px;padding:2px 7px}
+.step h3{font-size:13px;margin:8px 0 5px;color:#1d2433}
+.step p{font-size:12.5px;color:#4a5162}
+.fix{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.fix span{font-size:12px;background:#f0ece2;border-radius:20px;padding:5px 12px;color:#4a3f1f;border:1px solid #e0d8c4}
+.grid7{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.g{background:#1d2433;color:#eef0f4;border-radius:10px;padding:12px 14px}
+.g b{display:block;font-size:13px;color:#e8c96a;margin-bottom:3px}
+.g span{font-size:12px;color:#b8bfcc}
+.tables{display:flex;flex-wrap:wrap;gap:14px}
+.tbl{flex:1 1 420px;border:1px solid #e3ded2;border-radius:10px;overflow:hidden}
+.tbl h3{font-size:13px;background:#1d2433;color:#f4f2ed;padding:8px 12px;letter-spacing:.02em}
+.row{display:flex;justify-content:space-between;gap:10px;padding:7px 12px;border-top:1px solid #eee9dd;font-size:13px}
+.row span:first-child{color:#4a5162}
+.row span:last-child{color:#8a6d1f;font-weight:600;white-space:nowrap}
+.quote{background:#f6e7b8;border-radius:10px;padding:14px 16px;font-size:14px;color:#3a3016;margin-top:14px}
+.quote b{color:#1d2433}
+.lim{flex:1 1 240px;background:#fff;border:1px solid #ecdfe0;border-left:3px solid #b4525c;border-radius:10px;padding:12px 14px}
+.lim h3{font-size:13px;color:#9c3b46;margin-bottom:5px}
+.lim p{font-size:12.5px;color:#3a4150}
+.foot{margin-top:26px;font-size:12px;color:#8a8f9a;text-align:center}
+</style>
+<div class='page'>
+
+<div class='headblock'>
+<div class='kicker'>第 33 期 · 论文结构示意图</div>
+<div class='h1'>Datasheets for Datasets</div>
+<div class='sub'>Gebru, Morgenstern, Vecchione, Wortman Vaughan, Wallach, Daumé III, Crawford · CACM 2021</div>
+<div class='kpi'>
+<div><b>7 段</b><span>按数据集生命周期组织的问题表</span></div>
+<div><b>2 年</b><span>从初版问题到 CACM 定稿的迭代</span></div>
+<div><b>0</b><span>实验指标：贡献在制品与流程</span></div>
+</div>
+</div>
+
+<div class='sec'>
+<div class='sec-h'><span class='num'>01</span><span class='sec-t'>问题：三个缺口，对应三类人</span></div>
+<div class='note'>数据库社区研究 provenance 多年，ML 社区没有标准化的数据集文档流程。</div>
+<div class='cards'>
+<div class='card'><h3>创建者无法自省</h3><p>隐含假设、潜在风险、用途外溢，从未被写下来。造完就发布，没人被迫回头看。</p></div>
+<div class='card'><h3>消费者无法选</h3><p>拿到数据集不知道它适合什么、不适合什么。部署语境与训练分布不匹配，只能上线后才发现。</p></div>
+<div class='card'><h3>第三方无法追责</h3><p>伤害发生后，找不到「当时怎么决定的」这份记录。高风险领域（司法、招聘、金融、基础设施）代价最高。</p></div>
+</div>
+<div class='quote'>提议不是写主张，是造制品：<b>仿照电子元件 datasheet，每个数据集随附一份文档</b>。</div>
+</div>
+
+<div class='sec'>
+<div class='sec-h'><span class='num'>02</span><span class='sec-t'>方法：两年、五步，把问题表磨到「问得出答案」</span></div>
+<div class='flow'>
+<div class='step'><em>1</em><h3>经验初版</h3><p>七位作者按各自领域经验，写出初版问题集。</p></div>
+<div class='step'><em>2</em><h3>示例验证</h3><p>为 LFW 与 Pang &amp; Lee 极性数据集做示例 datasheet。选文档好的数据集，才验证得了问题。</p></div>
+<div class='step'><em>3</em><h3>产品团队实测</h3><p>两家美国大型科技公司内部试用，观察哪些问题达不到设计目的。</p></div>
+<div class='step'><em>4</em><h3>公开评议</h3><p>2018-03-23 挂 arXiv，收数十位研究者、从业者、政策制定者反馈。</p></div>
+<div class='step'><em>5</em><h3>律师审读</h3><p>法律视角过一遍，删掉要求创建者做法律判断的问题。</p></div>
+</div>
+<div class='fix'>
+<span>删：独立「法律与伦理」一节</span>
+<span>拆：法律伦理问题散进各生命周期节</span>
+<span>加：Uses 用途一节</span>
+<span>改：合规问题 → 事实型问题</span>
+<span>改：措辞禁 yes/no</span>
+</div>
+</div>
+
+<div class='sec'>
+<div class='sec-h'><span class='num'>03</span><span class='sec-t'>七段问题表：按生命周期排，不按法条排</span></div>
+<div class='grid7'>
+<div class='g'><b>Motivation</b><span>为什么造 · 谁造 · 谁出钱（含 grant 编号）</span></div>
+<div class='g'><b>Composition</b><span>实例是什么 · 总量 · 是否抽样 · 代表性 · 标签 · 缺失 · 子群体</span></div>
+<div class='g'><b>Collection</b><span>观测/自报/推断 · 机制验证 · 谁采集与报酬 · 告知同意撤回</span></div>
+<div class='g'><b>Preprocessing</b><span>清洗标注做了什么 · 原始数据是否留存 · 软件是否公开</span></div>
+<div class='g'><b>Uses</b><span>已用于什么 · 还能用于什么 · <b>不该用于什么</b></span></div>
+<div class='g'><b>Distribution</b><span>分发方式与 DOI · 许可与 ToU · 第三方 IP 限制 · 出口管制</span></div>
+<div class='g'><b>Maintenance</b><span>谁维护 · 勘误 · 更新与通知 · 保留期限 · 旧版本</span></div>
+</div>
+<div class='quote'>附录示例里大量条目写着 <b>Unknown to the authors</b>。允许空白，文档才可信。</div>
+</div>
+
+<div class='sec'>
+<div class='sec-h'><span class='num'>04</span><span class='sec-t'>两条设计约束，比清单本身更重要</span></div>
+<div class='cards'>
+<div class='card'><h3>不自动化</h3><p>作者明确写：创建 datasheet 的过程不该被自动化。自动生成省事，但会把「让创建者反思」这个首要目标消掉。</p></div>
+<div class='card'><h3>不 prescriptive</h3><p>不是检查清单。域、组织基础设施、工作流不同就该改；不适用的条目直接跳过。</p></div>
+<div class='card'><h3>不许 yes/no</h3><p>全文措辞改为逼出叙述性回答。只答「是/否」的文档，消费者拿不到可用信息。</p></div>
+</div>
+</div>
+
+<div class='sec'>
+<div class='sec-h'><span class='num'>05</span><span class='sec-t'>效果：没有指标，只有采纳与设计验证</span></div>
+<div class='tables'>
+<div class='tbl'>
+<h3>设计验证（过程可核对）</h3>
+<div class='row'><span>示例 datasheet</span><span>2 份</span></div>
+<div class='row'><span>产品团队实测</span><span>2 家公司</span></div>
+<div class='row'><span>arXiv 公开评议</span><span>数十人</span></div>
+<div class='row'><span>结构性改动</span><span>删 1 节 · 加 1 节 · 改全部措辞</span></div>
+</div>
+<div class='tbl'>
+<h3>采纳（作者报告，未独立核验）</h3>
+<div class='row'><span>学术数据集随 datasheet 发布</span><span>QuAC · RecipeQA · Cerema AWP 等</span></div>
+<div class='row'><span>企业内部试点</span><span>Microsoft · Google · IBM</span></div>
+<div class='row'><span>同族文档格式</span><span>Model Cards · data card · factsheets</span></div>
+<div class='row'><span>行业级指南</span><span>Partnership on AI · ABOUT ML</span></div>
+</div>
+</div>
+</div>
+
+<div class='sec'>
+<div class='sec-h'><span class='num'>06</span><span class='sec-t'>局限：四个硬边界</span></div>
+<div class='cards'>
+<div class='lim'><h3>自我报告，无核验</h3><p>可以不知道，也可以美化。没有第三方审计，填错没有后果。</p></div>
+<div class='lim'><h3>自愿性，成本错配</h3><p>无强制力，靠组织激励。overhead 一定存在，负担落在没有合规部门的小团队。</p></div>
+<div class='lim'><h3>只到数据集层</h3><p>模型层由 model cards 补，部署层（谁用它做了哪个决定）仍空。问责缺口只补了第一段。</p></div>
+<div class='lim'><h3>动态与隐私两难</h3><p>持续爬取的语料没有版本机制；要求记录子群体分布，但这类标签可能拿不到或本就不该收集。</p></div>
+</div>
+</div>
+
+<div class='sec'>
+<div class='sec-h'><span class='num'>07</span><span class='sec-t'>在本系列里的位置</span></div>
+<div class='cards'>
+<div class='card'><h3>第 32 期 · 诊断</h3><p>documentation debt：数据规模超出可记录范围，伤害失去追责入口。提出概念，不给工具。</p></div>
+<div class='card'><h3>第 33 期 · 工具</h3><p>本文。把同一问题落成可填写的七段问题表，并把「反思」写进设计约束。</p></div>
+<div class='card'><h3>下一步 · 验证</h3><p>缺的一环：datasheet 是否真的改变了消费者行为、降低了伤害。这是留给后续实证研究的问题。</p></div>
+</div>
+</div>
+
+<div class='foot'>笔记与完整四要素见 <b>论文阅读笔记-第33期-Datasheets-2021.md</b> · 图内数字均取自论文原文</div>
+</div>
+</html>
