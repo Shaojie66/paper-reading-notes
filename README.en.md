@@ -3,7 +3,7 @@
 > A structured archive of paper reading notes from an AI learner's perspective — one paper every two days, automatically searched, read and pushed by a scheduled Doubao task.
 > Each issue ships: a structured reading note (Markdown) + a paper structure diagram (HTML).
 ![Update](https://img.shields.io/badge/Update-every%202%20days-orange)
-![Papers](https://img.shields.io/badge/Papers-33-blue)
+![Papers](https://img.shields.io/badge/Papers-34-blue)
 ![Strategy](https://img.shields.io/badge/Strategy-survey%20first%2C%20then%20classics-brightgreen)
 ![License](https://img.shields.io/badge/License-MIT-green)
 ## Contents
@@ -42,6 +42,7 @@
 | 31 | Online On-Demand Multi-Robot Coverage Path Planning (Mitra & Saha, ICRA 2024) | Advanced · multi-robot coverage (online on-demand replanning) | Intermediate | Done |
 | 32 | On the Dangers of Stochastic Parrots: Can Language Models Be Too Big? (Bender, Gebru, McMillan-Major & Shmitchell, FAccT 2021) | Frontier · AI ethics (costs of scale and stochastic parrots) | Intermediate | Done |
 | 33 | Datasheets for Datasets (Gebru, Morgenstern, Vecchione, Wortman Vaughan, Wallach, Daumé III & Crawford, CACM 2021) | Frontier · AI ethics (dataset documentation and accountability) | Intermediate | Done |
+| 34 | Model Cards for Model Reporting (Mitchell, Wu, Zaldivar, Barnes, Vasserman, Hutchinson, Spitzer, Raji & Gebru, FAT* 2019) | Frontier · AI ethics (model documentation and disaggregated evaluation) | Intermediate | Done |
 > New issues are appended automatically.
 ## Per-Issue Deliverables
 Inside `notes/<issue>-<paper-short-name>/`:
@@ -83,6 +84,7 @@ Progression: survey first, then classics, then discovery tools.
 - [x] Advanced: multi-robot coverage · online on-demand replanning (OnDemCPP, ICRA 2024)
 - [x] Frontier: AI ethics · costs of scale and stochastic parrots (Stochastic Parrots, FAccT 2021)
 - [x] Frontier: AI ethics · dataset documentation and accountability (Datasheets for Datasets, CACM 2021)
+- [x] Frontier: AI ethics · model documentation and disaggregated evaluation (Model Cards for Model Reporting, FAT* 2019)
 ## Topic Strategy
 - Difficulty: starts from beginner-friendly papers and increases issue by issue;
 - Directions: deep learning fundamentals, coverage path planning for mobile robots, AI ethics & regulation, social media & youth wellbeing;
@@ -140,7 +142,8 @@ The **efficient-paper-reading** skill that powers this workflow is also open-sou
 │   ├── 30-MAPF-ML-LNS-2022/
 │   ├── 31-OnDemCPP-2024/
 │   ├── 32-StochasticParrots-2021/
-│   └── 33-Datasheets-2021/
+│   ├── 33-Datasheets-2021/
+│   └── 34-ModelCards-2019/
 └── skills/                 # bundled open-source skill
     └── efficient-paper-reading/
         ├── SKILL.md

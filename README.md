@@ -3,7 +3,7 @@
 > AI 学习视角的结构化论文精读归档：每两天一篇，由豆包定时任务自动检索、精读并推送。
 > 每期产出：结构化阅读笔记（Markdown）+ 论文结构示意图（HTML）。
 ![更新频率](https://img.shields.io/badge/Update-every%202%20days-orange)
-![论文数量](https://img.shields.io/badge/%E8%AE%BA%E6%96%87-33%E7%AF%87-blue)
+![论文数量](https://img.shields.io/badge/%E8%AE%BA%E6%96%87-34%E7%AF%87-blue)
 ![选题策略](https://img.shields.io/badge/Strategy-survey%20first%2C%20then%20classics-brightgreen)
 ![开源协议](https://img.shields.io/badge/License-MIT-green)
 ## 仓库内容
@@ -42,6 +42,7 @@
 | 第 31 期 | Online On-Demand Multi-Robot Coverage Path Planning（Mitra & Saha, ICRA 2024） | 前沿·多机器人覆盖（在线按需重规划） | 中级 | 已完成 |
 | 第 32 期 | On the Dangers of Stochastic Parrots: Can Language Models Be Too Big?（Bender, Gebru, McMillan-Major & Shmitchell, FAccT 2021） | 前沿·AI 伦理（规模的代价与「随机鹦鹉」） | 中级 | 已完成 |
 | 第 33 期 | Datasheets for Datasets（Gebru, Morgenstern, Vecchione, Wortman Vaughan, Wallach, Daumé III & Crawford, CACM 2021） | 前沿·AI 伦理（数据文档与问责） | 中级 | 已完成 |
+| 第 34 期 | Model Cards for Model Reporting（Mitchell, Wu, Zaldivar, Barnes, Vasserman, Hutchinson, Spitzer, Raji & Gebru, FAT* 2019） | 前沿·AI 伦理（模型文档与拆分评估） | 中级 | 已完成 |
 > 后续每期生成后会自动追加本表。
 ## 每期交付物
 进入 `notes/<期数>-<论文简称>/` 目录查看：
@@ -83,6 +84,7 @@
 - [x] 前沿：多机器人覆盖 · 在线按需重规划（OnDemCPP, ICRA 2024）
 - [x] 前沿：AI 伦理 · 规模的代价与「随机鹦鹉」（Stochastic Parrots, FAccT 2021）
 - [x] 前沿：AI 伦理 · 数据文档与问责（Datasheets for Datasets, CACM 2021）
+- [x] 前沿：AI 伦理 · 模型文档与拆分评估（Model Cards for Model Reporting, FAT* 2019）
 ## 选题策略
 - 难度：从基础入门论文开始，随期数递增；
 - 方向：深度学习基础、移动机器人覆盖路径规划、AI 伦理与监管、社交媒体与青少年福祉；
@@ -140,7 +142,8 @@
 │   ├── 30-MAPF-ML-LNS-2022/
 │   ├── 31-OnDemCPP-2024/
 │   ├── 32-StochasticParrots-2021/
-│   └── 33-Datasheets-2021/
+│   ├── 33-Datasheets-2021/
+│   └── 34-ModelCards-2019/
 └── skills/                 # 配套开源 Skill
     └── efficient-paper-reading/
         ├── SKILL.md
