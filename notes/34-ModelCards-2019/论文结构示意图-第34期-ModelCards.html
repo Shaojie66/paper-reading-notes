@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang='zh-CN'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<title>第34期 Model Cards for Model Reporting 论文结构示意图</title>
+</head>
+<body style='margin:0;padding:28px 20px;background:#f4f6f9;font-family:-apple-system,BlinkMacSystemFont,PingFang SC,Hiragino Sans GB,Microsoft YaHei,sans-serif;color:#1f2430;-webkit-font-smoothing:antialiased;'>
+<div style='max-width:960px;margin:0 auto;'>
+
+  <div class='headblock' style='background:#1f2937;color:#f8fafc;border-radius:14px;padding:26px 26px 22px;'>
+    <div style='font-size:12px;letter-spacing:2px;color:#93c5fd;margin-bottom:8px;'>论文精读 · 第 34 期</div>
+    <div style='font-size:24px;font-weight:700;line-height:1.35;'>Model Cards for Model Reporting</div>
+    <div style='font-size:13px;color:#cbd5e1;margin-top:8px;line-height:1.7;'>Mitchell, Wu, Zaldivar, Barnes, Vasserman, Hutchinson, Spitzer, Gebru（Google）· Raji（U of Toronto）<br>FAT* 2019 · DOI 10.1145/3287560.3285596</div>
+    <div style='display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px;'>
+      <div style='background:#111827;border:1px solid #374151;border-radius:10px;padding:12px 14px;'>
+        <div style='font-size:22px;font-weight:700;color:#60a5fa;'>9 节</div>
+        <div style='font-size:12px;color:#9ca3af;margin-top:4px;'>文档模板</div>
+      </div>
+      <div style='background:#111827;border:1px solid #374151;border-radius:10px;padding:12px 14px;'>
+        <div style='font-size:22px;font-weight:700;color:#60a5fa;'>3 轴</div>
+        <div style='font-size:12px;color:#9ca3af;margin-top:4px;'>人群 / 设备 / 环境</div>
+      </div>
+      <div style='background:#111827;border:1px solid #374151;border-radius:10px;padding:12px 14px;'>
+        <div style='font-size:22px;font-weight:700;color:#f87171;'>0</div>
+        <div style='font-size:12px;color:#9ca3af;margin-top:4px;'>对照实验</div>
+      </div>
+    </div>
+  </div>
+
+  <div style='background:#fff;border-radius:14px;padding:22px 24px;margin-top:16px;border:1px solid #e5e7eb;'>
+    <div style='font-size:13px;font-weight:700;color:#6b7280;letter-spacing:1px;margin-bottom:6px;'>01 · 问题</div>
+    <div style='font-size:16px;font-weight:600;line-height:1.6;margin-bottom:14px;'>模型上线之前，没人能回答「它在谁身上会坏」</div>
+    <div style='display:grid;grid-template-columns:1fr 1fr;gap:12px;'>
+      <div style='background:#f0f9ff;border:1px solid #bae6fd;border-radius:10px;padding:14px;'>
+        <div style='font-size:12px;font-weight:700;color:#0369a1;margin-bottom:6px;'>第 33 期 · 数据层</div>
+        <div style='font-size:13px;line-height:1.7;color:#0c4a6e;'>缺的是<b>来源</b>：谁采的、怎么清洗、适合什么任务。<br>载体：datasheet 七段问题表</div>
+      </div>
+      <div style='background:#f5f3ff;border:1px solid #ddd6fe;border-radius:10px;padding:14px;'>
+        <div style='font-size:12px;font-weight:700;color:#5b21b6;margin-bottom:6px;'>第 34 期 · 模型层</div>
+        <div style='font-size:13px;line-height:1.7;color:#4c1d95;'>缺的是<b>性能特征</b>：在谁身上错、错成什么样、错多严重。<br>载体：model card 九节模板</div>
+      </div>
+    </div>
+    <div style='margin-top:14px;font-size:13px;color:#4b5563;line-height:1.8;'>论文的论据不是「ML 不公平」，而是<b>三个非 ML 先例</b>：碰撞测试只用男性假人 → 女性侧撞重伤率更高；临床试验只招男性 → 女性用药过量；1998 年美国 FDA 强制按年龄 / 种族 / 性别拆分报告。<br><span style='color:#6b7280;'>「按人群拆开报告」是监管先例，不是 ML 社区的新发明。</span></div>
+  </div>
+
+  <div style='background:#fff;border-radius:14px;padding:22px 24px;margin-top:14px;border:1px solid #e5e7eb;'>
+    <div style='font-size:13px;font-weight:700;color:#6b7280;letter-spacing:1px;margin-bottom:6px;'>02 · 方法</div>
+    <div style='font-size:16px;font-weight:600;line-height:1.6;margin-bottom:14px;'>核心机制只有一个：把报告拆开</div>
+    <div style='display:flex;flex-wrap:wrap;gap:6px;'>
+      <div style='flex:1 1 90px;background:#eef2ff;border-radius:8px;padding:9px 8px;text-align:center;font-size:12px;line-height:1.5;color:#3730a3;'>模型细节<br><span style='color:#818cf8;font-size:11px;'>版本 / 类型</span></div>
+      <div style='flex:1 1 90px;background:#eef2ff;border-radius:8px;padding:9px 8px;text-align:center;font-size:12px;line-height:1.5;color:#3730a3;'>预期用途<br><span style='color:#818cf8;font-size:11px;'>含不该用</span></div>
+      <div style='flex:1 1 90px;background:#ede9fe;border-radius:8px;padding:9px 8px;text-align:center;font-size:12px;line-height:1.5;color:#5b21b6;'>因素<br><span style='color:#a78bfa;font-size:11px;'>三轴</span></div>
+      <div style='flex:1 1 90px;background:#ede9fe;border-radius:8px;padding:9px 8px;text-align:center;font-size:12px;line-height:1.5;color:#5b21b6;'>指标<br><span style='color:#a78bfa;font-size:11px;'>四率</span></div>
+      <div style='flex:1 1 90px;background:#eef2ff;border-radius:8px;padding:9px 8px;text-align:center;font-size:12px;line-height:1.5;color:#3730a3;'>评估 / 训练数据</div>
+      <div style='flex:1 1 90px;background:#fef3c7;border-radius:8px;padding:9px 8px;text-align:center;font-size:12px;line-height:1.5;color:#92400e;'>定量分析<br><span style='color:#d97706;font-size:11px;'>单因素 + 交叉</span></div>
+      <div style='flex:1 1 90px;background:#fee2e2;border-radius:8px;padding:9px 8px;text-align:center;font-size:12px;line-height:1.5;color:#991b1b;'>伦理考量<br><span style='color:#f87171;font-size:11px;'>风险与伤害</span></div>
+      <div style='flex:1 1 90px;background:#ecfdf5;border-radius:8px;padding:9px 8px;text-align:center;font-size:12px;line-height:1.5;color:#065f46;'>注意事项<br><span style='color:#34d399;font-size:11px;'>没覆盖谁</span></div>
+    </div>
+    <div style='display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px;'>
+      <div style='background:#f9fafb;border:1px solid #e5e7eb;border-radius:10px;padding:12px;'>
+        <div style='font-size:12px;font-weight:700;color:#374151;margin-bottom:6px;'>groups 人群</div>
+        <div style='font-size:12px;line-height:1.7;color:#4b5563;'>单因素 + 交叉因素。来源是 Crenshaw 的交叉性：DeGraffenreid 诉通用汽车案里，只做秘书的女性与只做工人的黑人各自成立，黑人女性却没有任何入口。</div>
+      </div>
+      <div style='background:#f9fafb;border:1px solid #e5e7eb;border-radius:10px;padding:12px;'>
+        <div style='font-size:12px;font-weight:700;color:#374151;margin-bottom:6px;'>instrumentation 设备</div>
+        <div style='font-size:12px;line-height:1.7;color:#4b5563;'>镜头、防抖、HDR、人像虚化、光圈 / 快门 / ISO。同一个模型换采集链路就换性能。</div>
+      </div>
+      <div style='background:#f9fafb;border:1px solid #e5e7eb;border-radius:10px;padding:12px;'>
+        <div style='font-size:12px;font-weight:700;color:#374151;margin-bottom:6px;'>environment 环境</div>
+        <div style='font-size:12px;line-height:1.7;color:#4b5563;'>低光照、高湿度会显著拉低人脸检测精度。公平性文献几乎不处理这两轴，工程落地却绕不开。</div>
+      </div>
+    </div>
+  </div>
+
+  <div style='background:#fff;border-radius:14px;padding:22px 24px;margin-top:14px;border:1px solid #e5e7eb;'>
+    <div style='font-size:13px;font-weight:700;color:#6b7280;letter-spacing:1px;margin-bottom:6px;'>03 · 指标</div>
+    <div style='font-size:16px;font-weight:600;line-height:1.6;margin-bottom:12px;'>四率全列，因为利益方向是反的</div>
+    <div style='display:grid;grid-template-columns:1fr 1fr;gap:8px;'>
+      <div style='background:#fef2f2;border-left:3px solid #ef4444;padding:10px 12px;border-radius:6px;font-size:12px;line-height:1.7;color:#7f1d1d;'><b>FPR</b> 假阳性率<br>被监控方最在意：别把无辜的人框进来</div>
+      <div style='background:#eff6ff;border-left:3px solid #3b82f6;padding:10px 12px;border-radius:6px;font-size:12px;line-height:1.7;color:#1e3a8a;'><b>FNR</b> 假阴性率<br>监控方最在意：别把目标漏掉</div>
+      <div style='background:#f9fafb;border-left:3px solid #9ca3af;padding:10px 12px;border-radius:6px;font-size:12px;line-height:1.7;color:#374151;'><b>FDR</b> 假发现率<br>判为阳性里错的比例</div>
+      <div style='background:#f9fafb;border-left:3px solid #9ca3af;padding:10px 12px;border-radius:6px;font-size:12px;line-height:1.7;color:#374151;'><b>FOR</b> 假遗漏率<br>判为阴性里错的比例</div>
+    </div>
+    <div style='margin-top:12px;background:#f0fdf4;border:1px dashed #86efac;border-radius:10px;padding:12px 14px;font-size:12.5px;line-height:1.85;color:#14532d;'>
+      公平定义由此变成「哪个率跨组相等」：<br>
+      FNR 跨组相等 = <b>机会均等</b>（Equality of Opportunity）<br>
+      FPR 与 FNR 同时相等 = <b>均等赔率</b>（Equalized Odds，引 Hardt et al. 2016）<br>
+      <span style='color:#166534;'>论文不替你选定义，只要求四率全列，把选择交回语境。</span>
+    </div>
+  </div>
+
+  <div style='background:#fff;border-radius:14px;padding:22px 24px;margin-top:14px;border:1px solid #e5e7eb;'>
+    <div style='font-size:13px;font-weight:700;color:#6b7280;letter-spacing:1px;margin-bottom:6px;'>04 · 效果</div>
+    <div style='font-size:16px;font-weight:600;line-height:1.6;margin-bottom:6px;'>两张示范卡，不是两次验证</div>
+    <div style='font-size:12.5px;color:#b91c1c;margin-bottom:12px;'>无对照实验、无基线、无新模型；卡片是示范（worked example），不构成方法有效性的证据。</div>
+    <div style='display:grid;grid-template-columns:1fr 1fr;gap:10px;'>
+      <div style='border:1px solid #e5e7eb;border-radius:10px;padding:13px;'>
+        <div style='font-size:13px;font-weight:700;color:#1e40af;margin-bottom:8px;'>微笑检测 · CelebA</div>
+        <div style='font-size:12px;line-height:1.8;color:#374151;'>性别 × 年龄四组，0.5 阈值，bootstrap 95% CI，四率落在 0.04–0.14。<br><br><b>老年男性 FDR 显著偏高</b>：不笑被判成笑。<br><b>男性整体 FNR 偏高</b>：在笑被判成不笑。<br><span style='color:#b91c1c;'>同一模型在不同群体上错的方向相反，总准确率把两种错抵消掉了。</span></div>
+      </div>
+      <div style='border:1px solid #e5e7eb;border-radius:10px;padding:13px;'>
+        <div style='font-size:13px;font-weight:700;color:#1e40af;margin-bottom:8px;'>毒评检测 · Perspective API</div>
+        <div style='font-size:12px;line-height:1.8;color:#374151;'>合成模板测试集，指标 pinned AUC。<br><br><b>v1</b>：lesbian、gay、homosexual 三组明显偏低，homosexual 最低。<br><b>v5</b>：组间差距基本消失，整体上移。<br><span style='color:#b91c1c;'>换一版模型，偏见的形状整体改变 → 卡必须随版本重发。</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div style='background:#fff;border-radius:14px;padding:22px 24px;margin-top:14px;border:1px solid #e5e7eb;'>
+    <div style='font-size:13px;font-weight:700;color:#6b7280;letter-spacing:1px;margin-bottom:6px;'>05 · 局限</div>
+    <div style='font-size:16px;font-weight:600;line-height:1.6;margin-bottom:12px;'>四道硬边界，两条来自作者自述</div>
+    <div style='display:grid;grid-template-columns:1fr 1fr;gap:10px;'>
+      <div style='background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;padding:12px;font-size:12px;line-height:1.7;color:#7c2d12;'>
+        <b>依赖诚信</b><br>「卡是否有用、是否准确，取决于制作人的诚信」；近期难以形式化到足以防止误导性陈述。公关式写卡完全可能。
+      </div>
+      <div style='background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;padding:12px;font-size:12px;line-height:1.7;color:#7c2d12;'>
+        <b>只给数字，不给线</b><br>四率列全了，但没说组间差多少算不可接受。判定责任全部留给读者。
+      </div>
+      <div style='background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:12px;font-size:12px;line-height:1.7;color:#334155;'>
+        <b>标签冲突</b><br>适合拆分评估的公开数据集还不常见；补标注又撞隐私。自报 vs 感知标签必须写明。
+      </div>
+      <div style='background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:12px;font-size:12px;line-height:1.7;color:#334155;'>
+        <b>交叉爆炸 + 不适配</b><br>维度一多，每组样本不足、CI 宽到无信息量；且只为人本监督模型设计，生成模型与机器人策略没有适配方案。
+      </div>
+    </div>
+  </div>
+
+  <div style='background:#111827;color:#e5e7eb;border-radius:14px;padding:20px 22px;margin-top:14px;'>
+    <div style='font-size:13px;font-weight:700;color:#93c5fd;letter-spacing:1px;margin-bottom:10px;'>06 · 与第 33 期的关系</div>
+    <div style='display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;'>
+      <div style='background:#1e293b;border-radius:10px;padding:12px;font-size:12px;line-height:1.7;'>数据集层<br><b>datasheet</b><br><span style='color:#94a3b8;'>来源、成分、采集、许可</span></div>
+      <div style='font-size:18px;color:#60a5fa;'>→</div>
+      <div style='background:#1e293b;border-radius:10px;padding:12px;font-size:12px;line-height:1.7;'>模型层<br><b>model card</b><br><span style='color:#94a3b8;'>用途、分组性能、阈值</span></div>
+    </div>
+    <div style='font-size:12px;line-height:1.8;color:#cbd5e1;margin-top:12px;'>两篇都明确建议「卡 + datasheet 一起发布」，形成完整证据链。仍然缺的第三段：<b style='color:#fbbf24;'>部署层</b>——谁在什么场景用它做了哪个决定。</div>
+  </div>
+
+  <div style='text-align:center;font-size:11px;color:#9ca3af;margin-top:16px;line-height:1.7;'>图示依据 arXiv:1810.03993 全文（含 §4 九节模板、§5 两张示范卡）整理 · 第 34 期 · 论文阅读计划</div>
+
+</div>
+</body>
+</html>
